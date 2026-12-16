@@ -6,7 +6,7 @@ import { services, projects, site } from '../lib/data';
 
 const title = 'Freelance Web Developer, AI & Technical SEO Services | Sahil Chauhan (SahilTech)';
 const description =
-  'Hire Sahil Chauhan (SahilTech), a Freelance Full-Stack Web Developer in Mohali & Chandigarh specializing in custom websites, AI automation, Technical SEO (AEO/GEO), .NET Core, Angular, and React.';
+  'Hire Sahil Chauhan (SahilTech), a Freelance Full-Stack Web Developer in Mohali, Zirakpur, Chandigarh & Punjab specializing in custom websites, AI automation, Technical SEO (AEO/GEO), .NET Core, Angular, and React.';
 
 const serviceSchemas: Record<string, unknown>[] = [
   {
@@ -22,7 +22,7 @@ const serviceSchemas: Record<string, unknown>[] = [
     name: 'SahilTech — Full-Stack Web & Software Development',
     provider: { '@id': `${site.url}/#person` },
     url: `${site.url}/services`,
-    areaServed: ['Mohali', 'Chandigarh', 'India', 'Worldwide'],
+    areaServed: ['Mohali', 'Zirakpur', 'Chandigarh', 'Panchkula', 'Kharar', 'Punjab', 'India', 'Worldwide'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Software Engineering Services',
@@ -62,7 +62,7 @@ const serviceSchemas: Record<string, unknown>[] = [
         Freelance Web Development, <span class="text-gradient">AI Automation &amp; Technical SEO</span>
       </h1>
       <p class="mt-5 text-lg leading-relaxed text-ink-muted">
-        I work directly with founders, startups, and businesses in <strong class="text-ink font-medium">Mohali, Chandigarh, and worldwide</strong> as an independent freelance developer — building custom websites,{' '}
+        I work directly with founders, startups, and businesses across <strong class="text-ink font-medium">Mohali, Zirakpur, Chandigarh, Panchkula, Punjab, and worldwide</strong> as an independent freelance developer — building custom websites,{' '}
         <strong class="text-ink font-medium">AI-powered workflows</strong>,{' '}
         <strong class="text-ink font-medium">SEO/AEO-ready architectures</strong>, and enterprise{' '}
         <strong class="text-ink font-medium">.NET Core, Angular &amp; React</strong> software.
@@ -111,6 +111,27 @@ const serviceSchemas: Record<string, unknown>[] = [
           </div>
         </article>
       ))}
+    </section>
+
+    <section aria-labelledby="regions-heading" class="glass mt-14 rounded-3xl p-7 sm:p-9">
+      <p class="font-mono text-xs uppercase tracking-wider text-accent-cyan">
+        Local &amp; Remote Availability
+      </p>
+      <h2 id="regions-heading" class="mt-2 font-display text-2xl font-bold">
+        Serving Mohali, Zirakpur, Chandigarh &amp; Punjab
+      </h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-ink-muted">
+        Whether you need a freelance website developer in <strong class="text-ink font-medium">Zirakpur (Dhakoli, VIP Road, Baltana)</strong>,
+        a full-stack <strong class="text-ink font-medium">.NET / Angular / React engineer in Mohali &amp; Chandigarh</strong>, or
+        technical SEO and AI automation anywhere across <strong class="text-ink font-medium">Punjab &amp; India</strong> (including Panchkula, Kharar, Ludhiana, and Jalandhar), you work directly with Sahil Chauhan (SahilTech).
+      </p>
+      <ul class="mt-5 flex flex-wrap gap-2">
+        {['Mohali (SAS Nagar)', 'Zirakpur', 'Chandigarh', 'Panchkula', 'Kharar', 'Punjab', 'Remote Worldwide'].map((loc) => (
+          <li class="rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 font-mono text-xs text-ink-muted">
+            {loc}
+          </li>
+        ))}
+      </ul>
     </section>
 
     <section aria-labelledby="proof-heading" class="mt-16">

@@ -14,7 +14,7 @@ export default function ServicesSection() {
               How I Can Help You Ship
             </h2>
             <p className="mt-3 max-w-2xl text-ink-muted">
-              Available as an independent freelance developer in Mohali, Chandigarh, and remotely for custom websites, AI automation, Technical SEO, and enterprise .NET / Angular / React builds.
+              Available as an independent freelance developer in Mohali, Zirakpur, Chandigarh, Panchkula &amp; Punjab (and remotely worldwide) for custom websites, AI automation, Technical SEO, and enterprise .NET / Angular / React builds.
             </p>
           </div>
           <a

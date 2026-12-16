@@ -12,7 +12,7 @@ export const site = {
   role: 'Full-Stack Developer',
   // Hero me bade text ke neeche dikhne wali line
   tagline: 'I build robust, scalable web applications end-to-end.',
-  location: 'Mohali, Punjab, India',
+  location: 'Mohali & Zirakpur, Punjab, India',
   email: 'sahilchauhan482@gmail.com',
   phone: '+91 8708634845',
   // Photo: apni photo ko  public/profile.jpg  naam se daal do — bas!
@@ -40,7 +40,7 @@ export const about = {
   heading: 'From logistics floors to production code.',
   // Ye summary resume se banayi hai — freely edit karo
   body: [
-    'I am Sahil Chauhan (SahilTech), a Freelance & Full-Stack Software Developer based in Mohali, Punjab, India. Currently engineering enterprise software at Business WebSoft Pvt Ltd, I also take on freelance website development, AI automation, and technical SEO projects using Angular, .NET Core, React, Next.js, and Astro.',
+    'I am Sahil Chauhan (SahilTech), a Freelance & Full-Stack Software Developer based in Mohali & Zirakpur (Chandigarh Tricity, Punjab, India). Currently engineering enterprise software at Business WebSoft Pvt Ltd, I also take on freelance website development, AI automation, and technical SEO projects across Mohali, Zirakpur, Chandigarh, and Punjab using Angular, .NET Core, React, Next.js, and Astro.',
     'My path is a little different: before writing code full-time, I spent nearly 6 years as a Last-Mile Operations Team Lead at Delhivery, managing complex workflows and large cross-functional teams. That operational discipline now shapes how I ship software — reliable, well-structured, and built to scale.',
     'I trained in .NET at CS Soft Solutions and Softwiz Infotech before moving into full-stack engineering. Beyond core web and enterprise APIs, I build AI model orchestration pipelines, custom chatbots, and high-speed websites engineered for Core Web Vitals and Google Search / AI Overview visibility.',
   ],
@@ -311,12 +311,12 @@ export const faqs: FaqItem[] = [
   {
     question: 'Who is Sahil Chauhan (SahilTech)?',
     answer:
-      'Sahil Chauhan — known online as SahilTech (sahiltech.in) — is a Freelance & Full-Stack Software & Web Developer based in Mohali, Punjab, India. He builds enterprise software at Business WebSoft Pvt Ltd using Angular, .NET Core (C#), and CQRS architecture, and delivers freelance web apps, AI workflows, and technical SEO.',
+      'Sahil Chauhan — known online as SahilTech (sahiltech.in) — is a Freelance & Full-Stack Software & Web Developer based in Mohali and Zirakpur (Chandigarh Tricity), Punjab, India. He builds enterprise software at Business WebSoft Pvt Ltd using Angular, .NET Core (C#), and CQRS architecture, and delivers freelance web apps, AI workflows, and technical SEO.',
   },
   {
-    question: 'What freelance services does Sahil Chauhan offer in Mohali & Chandigarh?',
+    question: 'What freelance services does Sahil Chauhan offer in Mohali, Zirakpur, Chandigarh & Punjab?',
     answer:
-      'SahilTech provides freelance full-stack website and web app development (.NET Core, Angular, React, Next.js, Astro), AI workflow & chatbot integration, Technical SEO & Core Web Vitals optimization (AEO/GEO), and custom business SaaS portals for clients in Mohali, Chandigarh, India, and worldwide.',
+      'SahilTech provides freelance full-stack website and web app development (.NET Core, Angular, React, Next.js, Astro), AI workflow & chatbot integration, Technical SEO & Core Web Vitals optimization (AEO/GEO), and custom business SaaS portals for clients in Mohali, Zirakpur, Chandigarh, Panchkula, Kharar, across Punjab, India, and worldwide.',
   },
   {
     question: 'Does SahilTech build AI automation and SEO-ready websites?',
@@ -349,13 +349,13 @@ export const services: ServiceItem[] = [
   {
     slug: 'freelance-web-developer-mohali',
     title: 'Freelance Website & Full-Stack Development',
-    subtitle: 'Freelance Web Developer · Mohali, Chandigarh & Remote',
-    seoTitle: 'Freelance Website & Full-Stack Developer in Mohali | Sahil Chauhan (SahilTech)',
+    subtitle: 'Freelance Web Developer · Mohali, Zirakpur, Chandigarh & Punjab',
+    seoTitle: 'Freelance Website & Full-Stack Developer in Mohali, Zirakpur & Chandigarh | SahilTech',
     seoDescription:
-      'Hire Sahil Chauhan (SahilTech), an independent freelance website & full-stack software developer in Mohali and Chandigarh building fast business sites, SaaS portals, and custom web apps.',
-    tagline: 'Custom business websites, SaaS MVPs, and web applications engineered directly by a full-stack developer — no agency middlemen.',
+      'Hire Sahil Chauhan (SahilTech), a freelance website & full-stack software developer serving Mohali, Zirakpur, Chandigarh, Panchkula, and Punjab — building fast business websites, SaaS portals, and custom web apps.',
+    tagline: 'Custom business websites, SaaS MVPs, and web applications engineered directly by a local Tricity (Mohali, Zirakpur & Chandigarh) full-stack developer — no agency middlemen.',
     description:
-      'Whether you need a high-converting business website in Mohali/Chandigarh or a scalable SaaS web application for global users, I handle architecture, database design, APIs, responsive UI, deployment, and post-launch optimization end-to-end.',
+      'Whether you run a business in Mohali, Zirakpur, Chandigarh, Panchkula, or anywhere across Punjab — or need a scalable SaaS web application for global users — I handle architecture, database design, APIs, responsive UI, deployment, and post-launch optimization end-to-end.',
     deliverables: [
       'Custom business websites, landing pages, and CMS portals (Sanity / Astro / Next.js)',
       'Multi-tenant SaaS dashboards, booking systems, and admin panels',
@@ -363,7 +363,7 @@ export const services: ServiceItem[] = [
       'End-to-end deployment on Vercel / cloud hosting with analytics and SSL',
     ],
     useCases: [
-      'Local Mohali & Chandigarh businesses needing fast, SEO-ready custom websites',
+      'Local Mohali, Zirakpur, Chandigarh & Punjab businesses needing fast, SEO-ready websites',
       'Founders launching SaaS MVPs without bloated agency retainers',
       'Companies upgrading slow WordPress templates to modern React/Astro stacks',
     ],
@@ -376,9 +376,9 @@ export const services: ServiceItem[] = [
           'Working directly with Sahil Chauhan (SahilTech) gives you direct engineer-to-founder communication, clean production code instead of generic templates, faster iterations, and transparent pricing.',
       },
       {
-        question: 'Do you take freelance web development projects in Mohali and Chandigarh?',
+        question: 'Do you take freelance web development projects in Mohali, Zirakpur, Chandigarh, and Punjab?',
         answer:
-          'Yes — based in Mohali (Tricity), I work closely with businesses across Mohali, Chandigarh, and Panchkula, as well as remote clients worldwide.',
+          'Yes — based right in the Zirakpur / Mohali Tricity belt (Punjab), I work directly with businesses across Mohali, Zirakpur, Chandigarh, Panchkula, Kharar, Ludhiana, Jalandhar, and all of Punjab, as well as remote clients worldwide.',
       },
     ],
   },
