@@ -51,6 +51,10 @@
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://sahiltech.in/operhq.webp</image:loc>
+      <image:title>OperHQ Restaurant Operations Command Center by Sahil Chauhan</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://sahiltech.in/projects/skuvelocity</loc>

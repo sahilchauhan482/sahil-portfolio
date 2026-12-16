@@ -143,7 +143,7 @@ export const projects: ProjectItem[] = [
       'Structured hiring, onboarding, and labor compliance tracking in one connected system',
     ],
     tech: ['Next.js', 'React', 'TypeScript', '.NET Core', 'SQL Server', 'REST APIs'],
-    image: '',
+    image: '/operhq.webp',
     live: 'https://operhq.com/',
     github: '',
     featured: true,
