@@ -114,12 +114,24 @@ export const experience = [
 // =====================================================================
 //  PROJECTS — Automatically updated with real projects from D: drive
 // =====================================================================
+export interface ArchitectureLayer {
+  layer: string;
+  stack: string;
+  summary: string;
+}
+
 export interface ProjectItem {
   slug: string;
   title: string;
+  category: string;
+  role: string;
+  scope: string;
   summary: string;
+  problemStatement: string;
   description: string;
   architecture: string;
+  layers: ArchitectureLayer[];
+  modules: string[];
   highlights: string[];
   tech: string[];
   image: string;
@@ -132,34 +144,141 @@ export const projects: ProjectItem[] = [
   {
     slug: 'operhq',
     title: 'OperHQ',
-    summary: 'Multi-location restaurant operations command center for sales, labor, scheduling, and compliance.',
+    category: 'Multi-Tenant Operations SaaS',
+    role: 'Full-Stack Developer',
+    scope: 'Web Platform · Real-Time API · Mobile App',
+    summary: 'Multi-location restaurant & franchise operations command center for sales, labor scheduling, hiring, POS sync, and compliance.',
+    problemStatement:
+      'Multi-unit franchise operators often struggle with disconnected POS exports, spreadsheet-based shift scheduling, manual paper onboarding, and delayed labor-cost visibility across stores.',
     description:
-      'Engineered key modules for OperHQ, a multi-store restaurant operations SaaS platform uniting real-time sales analytics, labor cost tracking, shift scheduling, hiring workflows, and compliance monitoring across locations.',
+      'Engineered key full-stack modules for OperHQ, an enterprise franchise operations platform uniting weekly and biweekly operations telemetry, labor scheduling, employee self-service, digital hiring workflows, Square POS integrations, SignalR real-time updates, and support ticketing.',
     architecture:
-      'Modular full-stack web platform combining high-speed Next.js public & dashboard interfaces with scalable multi-tenant enterprise APIs and role-based location permissions.',
-    highlights: [
-      'Unified multi-location operational dashboards covering labor, sales, and workforce scheduling',
-      'Designed workflows for independent restaurants, multi-unit restaurant groups, and franchise operators',
-      'Structured hiring, onboarding, and labor compliance tracking in one connected system',
+      'ASP.NET Core (.NET 10) Web API and SQL Server backend paired with SignalR real-time hubs, a Vite-powered React 19 + TypeScript web dashboard, and an Expo React Native mobile client.',
+    layers: [
+      {
+        layer: 'Backend & Integrations',
+        stack: 'ASP.NET Core (.NET 10) · SignalR · SQL Server',
+        summary: 'Modular controllers for labor productivity, biweekly summaries, Square POS sync, weather-aware staffing, and BoldSign hiring webhooks.',
+      },
+      {
+        layer: 'Web Dashboard',
+        stack: 'React 19 · TypeScript · Vite · SignalR Client',
+        summary: 'Interactive store command center for batch scheduling, exception tracking, custom labels, report sharing, and role-based permissions.',
+      },
+      {
+        layer: 'Mobile Companion',
+        stack: 'React Native · Expo · Push Notifications',
+        summary: 'Employee self-service and manager mobile workflows for published schedules, open-shift claims, time-off requests, and secure document access.',
+      },
     ],
-    tech: ['Next.js', 'React', 'TypeScript', '.NET Core', 'SQL Server', 'REST APIs'],
+    modules: [
+      'Labor Productivity & Batch Scheduling',
+      'Employee Self-Service & Open Shifts',
+      'BoldSign Hiring & Onboarding Webhooks',
+      'Square POS & Weather Integrations',
+      'Biweekly & Weekly Operations Telemetry',
+      'Role-Based Permissions & Support Center',
+    ],
+    highlights: [
+      'Engineered real-time operational sync with SignalR hubs across web and Expo mobile clients',
+      'Built hiring document automation with signature webhook validation and employee self-service flows',
+      'Structured concurrency-safe batch scheduling and timecard exception review workflows',
+    ],
+    tech: ['.NET 10', 'React 19', 'TypeScript', 'React Native (Expo)', 'SignalR', 'SQL Server'],
     image: '/operhq.webp',
     live: 'https://operhq.com/',
     github: '',
     featured: true,
   },
   {
+    slug: 'nagar-setu',
+    title: 'Nagar-Setu',
+    category: 'Municipal FinTech & ULB ERP',
+    role: 'Full-Stack Developer',
+    scope: 'Multi-Tenant Municipal Accounting · Clean Architecture',
+    summary: 'Multi-tenant Urban Local Body (ULB) municipal accounting platform for expense bills, vouchers, contractor/supplier masters, and analytics.',
+    problemStatement:
+      'Municipal corporations (ULBs) manage thousands of contractor bills, supplier invoices, sundry payments, and financial-year records where fragmented spreadsheets cause audit delays and pending backlogs.',
+    description:
+      'Contributed full-stack engineering to Nagar-Setu, a production multi-tenant Urban Local Body accounting platform helping municipal bodies and franchise admins track expected vs. submitted bill progress, manage master ledgers, and export compliant financial reports.',
+    architecture:
+      'Clean Architecture .NET 10 backend (API, Application, Domain, Infrastructure) with EF Core and SQL Server Migrations, consumed by a React 19 + Vite 8 dashboard with multi-ULB and financial-year scoping.',
+    layers: [
+      {
+        layer: 'Backend & Domain Layer',
+        stack: '.NET 10 · EF Core · Clean Architecture',
+        summary: 'Multi-tenant ULB and Financial Year isolation across dedicated controllers for Expense Bills, Journal Vouchers, Sundry Payments, and Chart of Accounts.',
+      },
+      {
+        layer: 'Database & Audit Trail',
+        stack: 'SQL Server · Schema Migrations · Guardrail Checks',
+        summary: 'Structured master tables for Sub-Ledger Codes, Bank Account Masters, Contractors, Suppliers, and versioned SQL migration scripts.',
+      },
+      {
+        layer: 'Frontend Portal',
+        stack: 'React 19 · Vite 8 · React Router 7 · Axios',
+        summary: 'Interactive analytics dashboard tracking Expected vs. Submitted vs. Pending records, monthly trend charts, department filters, and Excel exports.',
+      },
+    ],
+    modules: [
+      'Multi-ULB & Financial Year Context',
+      'Expense Forms & Bill Tracking',
+      'Contractor & Supplier Masters',
+      'Journal Vouchers & Sundry Payments',
+      'Sub-Ledger & Chart of Accounts',
+      'Excel Data Export & Franchise Admin Roles',
+    ],
+    highlights: [
+      'Implemented multi-tenant ULB and Financial Year scoping across accounting workflows and dashboards',
+      'Built Clean Architecture .NET 10 modules backed by unit tests in NagarSetu.Application.Tests',
+      'Delivered monthly Data Entry Trend analytics and structured Excel export pipelines',
+    ],
+    tech: ['.NET 10', 'Clean Architecture', 'EF Core', 'React 19', 'SQL Server', 'Vite'],
+    image: '/nagarsetu.webp',
+    live: 'https://nagarsetu.co.in/dashboard',
+    github: '',
+    featured: true,
+  },
+  {
     slug: 'daksh-properties',
     title: 'Daksh Properties',
-    summary: 'High-speed real estate showcase portal built with Astro, GSAP, Lenis, and Sanity CMS.',
+    category: 'High-Speed Web & Headless CMS',
+    role: 'Full-Stack Web Developer',
+    scope: 'Static-First Astro Storefront · Sanity CMS',
+    summary: 'High-speed real estate showcase portal built with Astro 5, Tailwind CSS v4, GSAP, Lenis, and Sanity CMS.',
+    problemStatement:
+      'Real estate showcases often suffer from heavy template scripts and slow image galleries that hurt mobile bounce rates and local search visibility.',
     description:
-      'A premium real estate portal featuring high-performance property showcases, smooth scrolling layouts, and structured headless content management.',
+      'Built a fast, static-first real estate web portal featuring curated property showcases, smooth GSAP and Lenis motion choreography, and a decoupled Sanity CMS studio so non-technical teams can update listings in real time.',
     architecture:
-      'Static-first Astro storefront paired with Sanity CMS structured schemas, GSAP timeline choreography, and Lenis smooth scroll.',
+      'Astro 5 static site generation styled with Tailwind CSS v4 and enhanced with GSAP + Lenis smooth scroll, paired with a dedicated Sanity CMS schema studio.',
+    layers: [
+      {
+        layer: 'Frontend Delivery',
+        stack: 'Astro 5 · Tailwind CSS v4 · Static HTML',
+        summary: 'Zero-bloat pre-rendered routes (/about, /services, /contact, property pages) tuned for fast Core Web Vitals and local SEO.',
+      },
+      {
+        layer: 'Motion & Interaction',
+        stack: 'GSAP 3 · Lenis Smooth Scroll',
+        summary: 'Hardware-accelerated scroll reveals and smooth viewport transitions without blocking main-thread rendering.',
+      },
+      {
+        layer: 'Content Management',
+        stack: 'Sanity CMS Studio · Structured Schemas',
+        summary: 'Decoupled editorial workspace allowing instant property catalog, gallery, and service content updates.',
+      },
+    ],
+    modules: [
+      'Property Catalog & Showcase Pages',
+      'Sanity CMS Custom Schema Studio',
+      'GSAP + Lenis Scroll Choreography',
+      'Responsive Service & Inquiry Flows',
+    ],
     highlights: [
-      'Zero-bloat static page delivery tailored for strong Core Web Vitals and local real-estate SEO',
-      'Custom Sanity CMS document schemas for instant property catalog updates',
-      'Hardware-accelerated scroll transitions and responsive property galleries',
+      'Achieved sub-second page delivery with Astro static generation and Tailwind CSS v4',
+      'Engineered decoupled Sanity CMS schemas for zero-code property catalog publishing',
+      'Structured semantic HTML and clean navigation routes for strong local search indexing',
     ],
     tech: ['Astro', 'Tailwind CSS v4', 'GSAP', 'Lenis', 'Sanity CMS'],
     image: '/daksh.webp',
@@ -170,17 +289,46 @@ export const projects: ProjectItem[] = [
   {
     slug: 'skuvelocity',
     title: 'SKUVelocity',
-    summary: 'Enterprise purchase order, inventory pipeline, and logistics workflow platform built with Angular and .NET Core CQRS.',
+    category: 'Enterprise PIM & WMS System',
+    role: 'Full-Stack Developer',
+    scope: 'Enterprise Angular + .NET 10 · High-Throughput Pipelines',
+    summary: 'Enterprise Product Information Management (PIM) and Warehouse Management System (WMS) with Angular, .NET 10, SQL Server, and Google Cloud Storage.',
+    problemStatement:
+      'High-volume e-commerce operations require synchronizing massive product catalogs, purchase orders, UPC barcodes, marketplace feeds, and product imagery without dropping data or slowing operator workflows.',
     description:
-      'Contributed as a core full-stack developer to this enterprise purchase order management and tracking platform, optimizing high-throughput data imports, worker queues, and logistics workflows.',
+      'Contributed as a core full-stack developer to SKUVelocity, an enterprise PIM and WMS platform handling purchase orders, catalog validation, Dapper-backed SQL Server pipelines, background Windows/worker services, and Google Cloud Storage image workflows.',
     architecture:
-      'Enterprise Angular frontend backed by .NET Core Clean Architecture using CQRS (Command Query Responsibility Segregation) and SQL Server.',
-    highlights: [
-      'Separated high-throughput write commands from optimized read projections via CQRS',
-      'Built resilient background worker queues for bulk purchase order ingestion',
-      'Delivered responsive Angular enterprise tables, filtering, and supplier status workflows',
+      'Enterprise Angular 21 frontend connected to .NET 10 LTS APIs, SQL Server 2022 with Dapper repositories, automated background validation/sync services, and Google Cloud Storage buckets.',
+    layers: [
+      {
+        layer: 'Frontend Workspace',
+        stack: 'Angular · TypeScript · Tailwind CSS',
+        summary: 'High-density enterprise grids, supplier & purchase order workflows, UPC/image audit tools, and asynchronous import progress tracking.',
+      },
+      {
+        layer: 'Backend & Worker Services',
+        stack: '.NET 10 LTS · CQRS · Dapper · Background Services',
+        summary: 'Dedicated catalog validation, marketplace inventory sync, image processing utilities, and database regression/helper test suites.',
+      },
+      {
+        layer: 'Storage & Data Layer',
+        stack: 'SQL Server 2022 · Google Cloud Storage',
+        summary: 'Dapper-optimized stored procedures paired with cloud bucket pipelines for bulk SKU media ingestion and verification.',
+      },
     ],
-    tech: ['Angular', 'TypeScript', 'Tailwind CSS', '.NET Core', 'CQRS', 'SQL Server'],
+    modules: [
+      'Purchase Order & Supplier Workflows',
+      'Bulk SKU & Image Bucket Sync',
+      'Catalog Validation & Marketplace Feeds',
+      'Barcode & UPC Image Processing',
+      'Dapper Data Layer & Regression Tests',
+    ],
+    highlights: [
+      'Contributed to enterprise Angular + .NET CQRS architecture separating heavy ingestion writes from responsive read views',
+      'Built and maintained automated validation pipelines and background worker processes',
+      'Worked alongside database, cloud storage, and helper unit-test suites for reliable production releases',
+    ],
+    tech: ['Angular', 'TypeScript', '.NET 10 / CQRS', 'SQL Server', 'Dapper', 'Google Cloud Storage'],
     image: '/skuvelocity.webp',
     live: 'https://skuvelocity.com/',
     github: '',
@@ -189,17 +337,46 @@ export const projects: ProjectItem[] = [
   {
     slug: 'estyro-platform',
     title: 'Estyro Platform',
-    summary: 'Cross-platform business operations engine with C# .NET Clean Architecture, React admin portal, and Flutter mobile app.',
+    category: 'Multi-Tenant Real Estate SaaS',
+    role: 'Full-Stack Developer',
+    scope: 'B2B SaaS · Web Admin · Flutter Mobile App',
+    summary: 'Multi-tenant B2B real estate operations engine with .NET 10 Clean Architecture, React 19 Ant Design portal, Flutter mobile app, and SignalR.',
+    problemStatement:
+      'Real estate agencies juggle fragmented spreadsheets for leads, site visits, deal closures, leasing, invoicing, and WhatsApp/SMS follow-ups across field agents and office admins.',
     description:
-      'An enterprise business operations engine with a clean architecture C# backend, a React admin console dashboard, and a Flutter cross-platform mobile client.',
+      'Engineered modules across the Estyro platform — unifying property inventory, smart lead pipelines, site visits, deal tracking, subscription invoicing, Meta/WhatsApp/SMS communications, and cross-platform Flutter field workflows under one multi-tenant B2B SaaS engine.',
     architecture:
-      'Multi-client platform sharing a unified .NET Web API with JWT authentication, powering both a React web dashboard and a Flutter mobile application.',
-    highlights: [
-      'Implemented layered Clean Architecture in .NET with strict DTO validation and JWT security',
-      'Built role-based React admin console for real-time operations control',
-      'Connected Flutter mobile client workflows seamlessly to shared SQL Server APIs',
+      '.NET 10 Clean Architecture API (`Api`, `Application`, `Contracts`, `Domain`, `Infrastructure`) + SQL Server stored procedures + SignalR real-time hub serving a React 19 / Ant Design web console and Flutter mobile app.',
+    layers: [
+      {
+        layer: 'API & Clean Architecture',
+        stack: '.NET 10 · C# · SignalR · SQL Server',
+        summary: '20+ REST controllers managing Leads, Deals, Leases, Properties, Site Visits, Invoices, Audit Logs, Control Plane, and Meta Integrations.',
+      },
+      {
+        layer: 'React Web Console',
+        stack: 'React 19 · Ant Design 6 · Framer Motion · Playwright',
+        summary: 'Multi-tenant agency dashboard with real-time SignalR updates, reCAPTCHA-protected lead capture, and Playwright E2E test suites.',
+      },
+      {
+        layer: 'Mobile & Communications',
+        stack: 'Flutter Mobile · SMTP / Twilio SMS / Meta WhatsApp',
+        summary: 'Cross-platform Flutter mobile app for field agents synced with omnichannel Email, SMS, and WhatsApp communication logs.',
+      },
     ],
-    tech: ['.NET', 'React', 'Flutter', 'SQL Server', 'JWT Authentication'],
+    modules: [
+      'Lead Pipelines & Site Visit Tracking',
+      'Deals, Leasing & Subscription Invoicing',
+      'Omnichannel Email, SMS & Meta WhatsApp',
+      'Real-Time SignalR Notifications & Audit Logs',
+      'Flutter Mobile Agent App',
+    ],
+    highlights: [
+      'Built Clean Architecture .NET 10 multi-tenant endpoints with strict tenant isolation and audit logging',
+      'Integrated real-time SignalR messaging alongside SMTP, Twilio SMS, and Meta WhatsApp communication flows',
+      'Supported unified React 19 admin web and Flutter mobile experiences with Playwright & unit/integration test coverage',
+    ],
+    tech: ['.NET 10', 'React 19', 'Flutter', 'SignalR', 'SQL Server', 'Clean Architecture'],
     image: '/estyro.webp',
     live: 'https://estyro.com/',
     github: '',
@@ -208,17 +385,46 @@ export const projects: ProjectItem[] = [
   {
     slug: 'reelyx-web-portal',
     title: 'Reelyx Web Portal',
-    summary: 'AI content automation workspace and publishing pipeline orchestrator built with React, TypeScript, and Node.js.',
+    category: 'AI Content Automation SaaS',
+    role: 'Full-Stack Developer',
+    scope: 'AI Pipeline Orchestration · FastAPI · React 19 · Flutter',
+    summary: 'Multi-tenant AI short-form video creation, rendering, scheduling, and publishing platform with FastAPI, React 19, and Flutter.',
+    problemStatement:
+      'Creators and brands producing short-form video at scale spend hours juggling disparate AI tools, API secrets, rendering queues, and multi-platform publishing schedules.',
     description:
-      'An AI content automation workspace and operations dashboard, featuring pipeline builders, AI model orchestration, automated schedulers, and post publishing workflows.',
+      'Built the Reelyx AI content automation dashboard and orchestration workflows — enabling multi-tenant teams to register AI models/engines, store encrypted API secrets, build resumable video generation pipelines, and automate post publishing queues.',
     architecture:
-      'Event-driven Node.js orchestration service integrated with a TypeScript/React visual pipeline dashboard.',
-    highlights: [
-      'Visual workflow builder for multi-step AI content generation and automated scheduling',
-      'Integrated multi-model orchestration with reliable status tracking and retries',
-      'Responsive dashboard UI built with TypeScript and Tailwind CSS',
+      'Python FastAPI backend (alembic migrations, encrypted secrets vault, AI engine registry, resumable pipeline runner) paired with a React 19 + TanStack Query + Sentry web portal and Flutter mobile review app.',
+    layers: [
+      {
+        layer: 'AI Pipeline Backend',
+        stack: 'Python · FastAPI · Alembic · Pytest',
+        summary: 'Multi-tenant auth, encrypted secrets vault, AI model/engine registry, MusicGen integrations, and resumable render/publish jobs.',
+      },
+      {
+        layer: 'Web Control Center',
+        stack: 'React 19 · TypeScript · TanStack Query · Sentry',
+        summary: 'Real-time pipeline builder, model registry console, encrypted vault management UI, and automated post queue monitor.',
+      },
+      {
+        layer: 'Mobile Companion',
+        stack: 'Flutter · Push Notifications',
+        summary: 'Mobile-first tenant workflow for reviewing generated outputs, approving queues, and monitoring daily runs.',
+      },
     ],
-    tech: ['React', 'TypeScript', 'Tailwind CSS', 'AI Orchestration', 'Node.js'],
+    modules: [
+      'AI Model & Engine Registry',
+      'Encrypted Tenant Secrets Vault',
+      'Resumable Video & Audio Pipeline Engine',
+      'Automated Post Queue & Scheduler',
+      'TanStack Query Telemetry & Sentry Error Tracking',
+    ],
+    highlights: [
+      'Built visual React 19 + TypeScript dashboards using TanStack React Query for live pipeline run tracking',
+      'Integrated multi-model AI orchestration with resumable job states and encrypted credential storage',
+      'Paired Sentry production observability with modular FastAPI and Flutter client layers',
+    ],
+    tech: ['React 19', 'TypeScript', 'FastAPI (Python)', 'TanStack Query', 'AI Orchestration', 'Flutter'],
     image: '/reelyx.webp',
     live: 'https://reelyx.vercel.app/',
     github: '',
@@ -227,55 +433,93 @@ export const projects: ProjectItem[] = [
   {
     slug: 'lakhdata-computer-care',
     title: 'Lakhdata Computer Care (LCC)',
-    summary: 'IT services and hardware repair portal with Astro static performance, Sanity CMS, and interactive booking.',
+    category: 'IT Services & Booking Portal',
+    role: 'Full-Stack Web Developer',
+    scope: 'Static-First Astro + React · Sanity CMS · Local SEO',
+    summary: 'Modern IT services and hardware repair portal built with Astro 5, React 18 Islands, Sanity CMS, GSAP, and Lenis.',
+    problemStatement:
+      'Local IT repair and hardware service providers often rely on outdated brochure pages that fail Core Web Vitals and lack clear service discovery or structured booking workflows.',
     description:
-      'A modern IT services and hardware repair portal featuring static page delivery, rich interactive animations, and a structured service booking system.',
+      'Designed and built a high-speed IT services and hardware repair portal combining static Astro page delivery, interactive React service booking widgets, GSAP scroll choreography, and Sanity CMS content management.',
     architecture:
-      'Astro hybrid architecture combining static service landing pages, React interactive booking widgets, and Sanity CMS.',
-    highlights: [
-      'Engineered sub-second initial page loads using Astro static generation and optimized WebP media',
-      'Built intuitive hardware repair & IT service booking flows',
-      'Structured local business metadata and accessible responsive layouts',
+      'Astro 5 islands architecture hydrating React 18 interactive components selectively over static HTML, backed by Sanity CMS schemas for service catalogs.',
+    layers: [
+      {
+        layer: 'Static Core & Islands',
+        stack: 'Astro 5 · React 18 · TypeScript',
+        summary: 'Pre-rendered service pages with selective React hydration so marketing routes ship minimal JavaScript.',
+      },
+      {
+        layer: 'Animations & Smooth Scroll',
+        stack: 'GSAP 3 · Lenis',
+        summary: 'Fluid service card transitions and smooth scrolling tailored for both desktop and mobile viewports.',
+      },
+      {
+        layer: 'CMS & Local SEO',
+        stack: 'Sanity CMS · WebP Assets',
+        summary: 'Editable service pricing/repair catalogs and optimized local search structure.',
+      },
     ],
-    tech: ['Astro', 'React', 'GSAP', 'Lenis', 'Sanity CMS', 'TypeScript'],
+    modules: [
+      'Hardware Repair Service Catalog',
+      'Interactive Service Booking Flow',
+      'Sanity CMS Schema Integration',
+      'GSAP + Lenis Interactive UI',
+    ],
+    highlights: [
+      'Delivered sub-second initial page loads using Astro islands and compressed WebP media',
+      'Built clean multi-page service routes managed dynamically through Sanity CMS',
+      'Optimized mobile UX and semantic markup for local IT service search intent',
+    ],
+    tech: ['Astro', 'React', 'TypeScript', 'GSAP', 'Lenis', 'Sanity CMS'],
     image: '/lakhdata.webp',
     live: 'https://lakhdatacomputercare.com/',
     github: '',
     featured: false,
   },
   {
-    slug: 'voucher-entry-system',
-    title: 'Voucher Entry System',
-    summary: 'Clean architecture .NET/C# accounting helper system with repository pattern and unit-tested APIs.',
-    description:
-      'An accounting helper system with a clean architecture C# backend and a React/TypeScript admin console dashboard.',
-    architecture:
-      'ASP.NET Core Web API following the Repository Pattern with SQL Server persistence and automated unit test coverage.',
-    highlights: [
-      'Structured accounting voucher validation rules and ledger entry workflows',
-      'Enforced clean separation of concerns with Repository Pattern and service abstractions',
-      'Covered core financial calculation logic with repeatable unit tests',
-    ],
-    tech: ['.NET / C#', 'Web APIs', 'Repository Pattern', 'SQL Server', 'Unit Testing'],
-    image: '/voucher.webp',
-    live: 'http://74.208.229.140:8086/login',
-    github: '',
-    featured: false,
-  },
-  {
     slug: 'survey-management-system',
     title: 'Survey Management System',
-    summary: 'Dynamic survey builder and field verification portal with React, Redux Toolkit, webcam capture, and Express/MongoDB.',
+    category: 'MERN Field Verification Portal',
+    role: 'Full-Stack Developer',
+    scope: 'MERN Stack · Redux Toolkit · Webcam Verification',
+    summary: 'Dynamic survey builder and verified field-response portal with React 18, Redux Toolkit, MUI, Webcam capture, XLSX exports, and Express/MongoDB.',
+    problemStatement:
+      'Field and municipal survey programs face submission fraud, inconsistent multi-step form validation, and heavy manual work when exporting verified records to Excel.',
     description:
-      'A dynamic survey builder and responder portal. Supports complex forms, Redux State, webcam verification, and custom Express MongoDB APIs.',
+      'Developed full-stack features for NagarSurvey, a dynamic survey builder and field responder portal supporting Formik + Yup multi-step validation, live browser webcam photo verification, Redux Toolkit state, XLSX spreadsheet exports, and Express/MongoDB REST APIs.',
     architecture:
-      'MERN-stack application pairing a Redux Toolkit + Material UI frontend with custom Express/MongoDB validation endpoints.',
-    highlights: [
-      'Built dynamic multi-step survey forms with conditional branching and Redux state management',
-      'Integrated live browser webcam verification for responder authenticity',
-      'Designed scalable MongoDB schemas and REST endpoints for survey analytics',
+      'MERN-stack platform pairing a React 18 + Redux Toolkit + Material UI frontend with an Express.js + Mongoose (MongoDB) backend handling JWT auth, Multer file uploads, and Nodemailer alerts.',
+    layers: [
+      {
+        layer: 'Frontend Application',
+        stack: 'React 18 · Redux Toolkit · Material UI · Formik & Yup',
+        summary: 'Dynamic conditional forms, client-side schema validation, React Webcam identity capture, and styled XLSX spreadsheet exports.',
+      },
+      {
+        layer: 'Backend API',
+        stack: 'Node.js · Express · JWT · Multer · Nodemailer',
+        summary: 'Role-protected auth/form/user routes handling verified responder uploads, session security, and email notifications.',
+      },
+      {
+        layer: 'Database Layer',
+        stack: 'MongoDB · Mongoose',
+        summary: 'Flexible document schemas storing dynamic form definitions, validation metadata, and audit-ready survey submissions.',
+      },
     ],
-    tech: ['React', 'Redux Toolkit', 'Material UI (MUI)', 'Node.js', 'Express', 'MongoDB'],
+    modules: [
+      'Dynamic Survey Form Builder',
+      'Live Browser Webcam Capture (react-webcam)',
+      'Redux Toolkit State & MUI Data Tables',
+      'Styled Excel Export (xlsx-js-style)',
+      'JWT Auth & Multer Image Storage',
+    ],
+    highlights: [
+      'Built live webcam responder verification integrated directly with Formik + Yup survey validation',
+      'Implemented one-click formatted Excel reporting via xlsx-js-style for operations teams',
+      'Engineered modular Express/Mongoose routes for dynamic forms and multi-role user management',
+    ],
+    tech: ['React', 'Redux Toolkit', 'Material UI', 'Node.js', 'Express', 'MongoDB'],
     image: '/survey.webp',
     live: 'https://www.nagarsurvey.com/',
     github: '',
@@ -284,17 +528,45 @@ export const projects: ProjectItem[] = [
   {
     slug: 'interactive-3d-portfolio',
     title: 'SahilTech 3D Developer Portfolio',
-    summary: 'Interactive Astro + React Three Fiber portfolio with multi-theme engine, WebP optimization, and structured SEO.',
+    category: 'Interactive 3D & Technical SEO',
+    role: 'Creator & Lead Engineer',
+    scope: 'Astro 7 · Three.js / R3F · Gemini AI · Full SEO Graph',
+    summary: 'Open-source Astro 7 + React Three Fiber 3D portfolio featuring multi-theme switching, Gemini AI chat assistant, 15 static SEO routes, and WebP pipelines.',
+    problemStatement:
+      'Most 3D developer portfolios sacrifice Search Engine crawlability, CLS scores, and mobile speed for heavy client-only WebGL canvases.',
     description:
-      'A premium 3D interactive portfolio featuring high-speed static page delivery, custom particle systems, collision detection, and performance tuning.',
+      'Designed and built sahiltech.in to combine an interactive 3D solar-system WebGL backdrop and multi-palette theme engine with strict SSR crawlability, 15 static HTML routes, Schema.org JSON-LD graphs, and a server-side Gemini AI portfolio assistant.',
     architecture:
-      'Astro 7 static site hosting interactive React Three Fiber WebGL scenes, dynamic theme switching, and JSON-LD Schema graph.',
-    highlights: [
-      'Built procedural 3D solar system and themeable surface/palette engine',
-      'Optimized image payloads via WebP conversion and static SSR markup',
-      'Structured open-source codebase hosted on GitHub and deployed on Vercel',
+      'Astro 7 static-first site deployed on Vercel with selective on-demand /api/chat serverless routing, procedural React Three Fiber WebGL scenes, and a centralized data layer.',
+    layers: [
+      {
+        layer: 'Static Core & SEO Graph',
+        stack: 'Astro 7 · Tailwind CSS · Schema.org JSON-LD',
+        summary: '15 prerendered pages covering Home, Services, and Case Studies with Person, ProfessionalService, FAQPage, and SoftwareApplication graphs.',
+      },
+      {
+        layer: 'Interactive 3D & UI Engine',
+        stack: 'React 18 · Three.js · React Three Fiber · Framer Motion',
+        summary: 'Procedural planetary 3D scenes, particle physics, theme/palette switcher, and Web Audio micro-feedback without blocking SSR HTML.',
+      },
+      {
+        layer: 'AI Assistant Endpoint',
+        stack: 'Vercel Serverless · Gemini API · Rate Limiting',
+        summary: 'Fact-grounded multi-turn portfolio assistant reading directly from the centralized data registry.',
+      },
     ],
-    tech: ['Astro', 'React', 'React Three Fiber', 'Framer Motion', 'Tailwind'],
+    modules: [
+      'Procedural React Three Fiber 3D Scene',
+      '6-Palette Multi-Surface Theme Engine',
+      'Fact-Grounded Gemini AI Assistant (/api/chat)',
+      '15-Route Static SEO & Sitemap Architecture',
+    ],
+    highlights: [
+      'Eliminated SSR hydration layout shifts (CLS) so crawlers receive full visible semantic HTML immediately',
+      'Built an automated WebP media pipeline reducing portfolio payload size by ~88%',
+      'Maintained clean single-source data driving the UI, JSON-LD Schema, XML Sitemap, and AI Assistant together',
+    ],
+    tech: ['Astro', 'React', 'Three.js / R3F', 'TypeScript', 'Tailwind CSS', 'Gemini API'],
     image: '/portfolio.webp',
     live: 'https://sahiltech.in/',
     github: 'https://github.com/sahilchauhan482/sahil-portfolio',
@@ -476,7 +748,7 @@ export const services: ServiceItem[] = [
       'Refactoring tightly coupled legacy backends into clean, unit-tested services',
     ],
     stack: ['.NET Core / C#', 'CQRS', 'Angular', 'React', 'Entity Framework', 'SQL Server', 'Flutter'],
-    relatedProjectSlugs: ['skuvelocity', 'estyro-platform', 'voucher-entry-system'],
+    relatedProjectSlugs: ['skuvelocity', 'estyro-platform', 'nagar-setu'],
     faqs: [
       {
         question: 'Why do you use CQRS and Clean Architecture for enterprise apps?',

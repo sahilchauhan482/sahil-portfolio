@@ -77,14 +77,19 @@ export default function Projects() {
               )}
 
               <div className="flex items-start justify-between gap-3">
-                <h3 className="font-display text-xl font-semibold text-ink">
-                  <a
-                    href={`/projects/${p.slug}`}
-                    className="transition-colors hover:text-accent-cyan"
-                  >
-                    {p.title}
-                  </a>
-                </h3>
+                <div>
+                  <p className="mb-1 font-mono text-[11px] uppercase tracking-wider text-accent-cyan">
+                    {p.category}
+                  </p>
+                  <h3 className="font-display text-xl font-semibold text-ink">
+                    <a
+                      href={`/projects/${p.slug}`}
+                      className="transition-colors hover:text-accent-cyan"
+                    >
+                      {p.title}
+                    </a>
+                  </h3>
+                </div>
                 <div className="flex gap-2 text-ink-faint">
                   {p.github && p.github !== '#' && (
                     <a

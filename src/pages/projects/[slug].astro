@@ -5,23 +5,32 @@ import Footer from '../../components/Footer';
 import { projects, site, type ProjectItem } from '../../lib/data';
 
 export function getStaticPaths() {
-  return projects.map((project) => ({
+  return projects.map((project, index) => ({
     params: { slug: project.slug },
-    props: { project },
+    props: {
+      project,
+      prevProject: projects[(index - 1 + projects.length) % projects.length],
+      nextProject: projects[(index + 1) % projects.length],
+    },
   }));
 }
 
 interface Props {
   project: ProjectItem;
+  prevProject: ProjectItem;
+  nextProject: ProjectItem;
 }
 
-const { project } = Astro.props;
-const title = `${project.title} Case Study | Sahil Chauhan (SahilTech)`;
-const description = `${project.summary} Engineered by Full-Stack Developer Sahil Chauhan (SahilTech) using ${project.tech.join(', ')}.`;
+const { project, prevProject, nextProject } = Astro.props;
+const title = `${project.title} Case Study — ${project.category} | Sahil Chauhan (SahilTech)`;
+const description = `${project.summary} Engineered by Sahil Chauhan (SahilTech) using ${project.tech.join(', ')}.`;
 const pagePath = `/projects/${project.slug}`;
 const hasLive = Boolean(project.live && project.live !== '#');
 const hasGithub = Boolean(project.github && project.github !== '#');
-const relatedProjects = projects.filter((p) => p.slug !== project.slug).slice(0, 3);
+const liveHost = hasLive ? new URL(project.live).hostname.replace(/^www\./, '') : 'sahiltech.in';
+const relatedProjects = projects
+  .filter((p) => p.slug !== project.slug && p.slug !== prevProject.slug && p.slug !== nextProject.slug)
+  .slice(0, 3);
 
 const projectSchemas: Record<string, unknown>[] = [
   {
@@ -35,10 +44,12 @@ const projectSchemas: Record<string, unknown>[] = [
   {
     '@type': 'SoftwareApplication',
     name: project.title,
+    applicationSubCategory: project.category,
     description: project.description,
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Web',
     url: hasLive ? project.live : `${site.url}${pagePath}`,
+    image: project.image ? `${site.url}${project.image}` : `${site.url}/profile.jpg`,
     author: { '@id': `${site.url}/#person` },
     creator: { '@id': `${site.url}/#person` },
     keywords: project.tech.join(', '),
@@ -56,7 +67,7 @@ const projectSchemas: Record<string, unknown>[] = [
   <SubpageHeader active="projects" />
 
   <main class="section">
-    <nav aria-label="Breadcrumb" class="mb-6 font-mono text-xs text-ink-faint">
+    <nav aria-label="Breadcrumb" class="mb-8 font-mono text-xs text-ink-faint">
       <a href="/" class="hover:text-accent-cyan">Home</a>
       <span class="mx-2">/</span>
       <a href="/#projects" class="hover:text-accent-cyan">Projects</a>
@@ -64,115 +75,275 @@ const projectSchemas: Record<string, unknown>[] = [
       <span class="text-ink-muted">{project.title}</span>
     </nav>
 
-    <article class="max-w-4xl">
-      <p class="mb-3 font-mono text-sm uppercase tracking-[0.2em] text-accent-cyan">
-        Project Case Study · {site.brand}
-      </p>
-      <h1 class="font-display text-4xl font-bold leading-tight sm:text-5xl">
-        {project.title}
-      </h1>
-      <p class="mt-4 text-lg leading-relaxed text-ink-muted">
-        {project.summary}
-      </p>
-
-      <div class="mt-6 flex flex-wrap gap-3">
-        {hasLive && (
-          <a
-            href={project.live}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="rounded-full bg-gradient-to-r from-accent-cyan to-accent-violet px-6 py-3 text-sm font-semibold text-[#05060a]"
-          >
-            Visit Live Site ↗
-          </a>
-        )}
-        {hasGithub && (
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-ink hover:border-accent-cyan/50"
-          >
-            View Source on GitHub
-          </a>
-        )}
-        <a
-          href="/services"
-          class="rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-ink-muted hover:text-ink"
-        >
-          Work with {site.brand}
-        </a>
-      </div>
-
-      {project.image && (
-        <div class="glass mt-10 overflow-hidden rounded-3xl p-4 sm:p-6">
-          <img
-            src={project.image}
-            alt={`${project.title} built by Sahil Chauhan (SahilTech)`}
-            class="mx-auto max-h-[480px] w-auto rounded-2xl object-contain"
-          />
+    <article class="max-w-5xl">
+      {/* Hero Header */}
+      <header>
+        <div class="mb-4 flex flex-wrap items-center gap-2.5">
+          <span class="rounded-full border border-accent-cyan/30 bg-accent-cyan/10 px-3.5 py-1 font-mono text-xs font-medium text-accent-cyan">
+            {project.category}
+          </span>
+          <span class="rounded-full border border-white/10 bg-white/5 px-3.5 py-1 font-mono text-xs text-ink-muted">
+            {project.scope}
+          </span>
         </div>
+
+        <h1 class="font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">
+          {project.title}
+        </h1>
+        <p class="mt-4 max-w-3xl text-lg leading-relaxed text-ink-muted sm:text-xl">
+          {project.summary}
+        </p>
+
+        {/* Action Buttons */}
+        <div class="mt-7 flex flex-wrap items-center gap-3.5">
+          {hasLive && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-full bg-gradient-to-r from-accent-cyan to-accent-violet px-6 py-3 text-sm font-semibold text-[#05060a] transition-transform hover:scale-[1.02]"
+            >
+              Visit Live Platform ↗
+            </a>
+          )}
+          {hasGithub && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-accent-cyan/50 hover:text-accent-cyan"
+            >
+              View Source on GitHub
+            </a>
+          )}
+          <a
+            href="/services"
+            class="rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-ink-muted transition-colors hover:border-white/30 hover:text-ink"
+          >
+            Hire {site.brand}
+          </a>
+        </div>
+
+        {/* Metadata Strip */}
+        <dl class="mt-10 grid gap-4 sm:grid-cols-3">
+          <div class="glass rounded-2xl p-5">
+            <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-faint">Role</dt>
+            <dd class="mt-1.5 font-display text-base font-semibold text-ink">{project.role}</dd>
+          </div>
+          <div class="glass rounded-2xl p-5">
+            <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-faint">Category</dt>
+            <dd class="mt-1.5 font-display text-base font-semibold text-ink">{project.category}</dd>
+          </div>
+          <div class="glass rounded-2xl p-5">
+            <dt class="font-mono text-[11px] uppercase tracking-wider text-ink-faint">Primary Stack</dt>
+            <dd class="mt-1.5 font-mono text-xs leading-relaxed text-accent-cyan">
+              {project.tech.slice(0, 4).join(' · ')}
+            </dd>
+          </div>
+        </dl>
+      </header>
+
+      {/* Browser-Framed Media Showcase */}
+      {project.image && (
+        <figure class="relative mt-10">
+          <div
+            class="pointer-events-none absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-tr from-accent-cyan/15 via-transparent to-accent-violet/20 blur-2xl"
+            aria-hidden="true"
+          />
+          <div class="glass overflow-hidden rounded-3xl border border-white/15">
+            <div class="flex items-center justify-between border-b border-white/10 bg-white/[0.03] px-4 py-3">
+              <div class="flex items-center gap-1.5" aria-hidden="true">
+                <span class="h-2.5 w-2.5 rounded-full bg-rose-400/70" />
+                <span class="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
+                <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+              </div>
+              <span class="rounded-full border border-white/10 bg-base/60 px-3.5 py-1 font-mono text-[11px] text-ink-muted">
+                {liveHost}
+              </span>
+              <span class="font-mono text-[11px] text-ink-faint">Production UI</span>
+            </div>
+            <div class="bg-[#070910] p-3 sm:p-6">
+              <img
+                src={project.image}
+                alt={`${project.title} dashboard and interface engineered by Sahil Chauhan (SahilTech)`}
+                class="mx-auto max-h-[540px] w-full rounded-xl object-contain"
+              />
+            </div>
+          </div>
+        </figure>
       )}
 
-      <div class="mt-10 grid gap-6 md:grid-cols-2">
-        <section class="glass rounded-3xl p-7">
-          <h2 class="font-display text-xl font-semibold text-ink">Overview</h2>
-          <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+      {/* Problem vs Solution */}
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        <section class="glass relative overflow-hidden rounded-3xl p-7">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent-violet">
+            01 · The Challenge
+          </p>
+          <h2 class="mt-2 font-display text-2xl font-semibold text-ink">
+            Operational Bottleneck
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+            {project.problemStatement}
+          </p>
+        </section>
+
+        <section class="glass relative overflow-hidden rounded-3xl p-7">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent-cyan">
+            02 · Delivered Solution
+          </p>
+          <h2 class="mt-2 font-display text-2xl font-semibold text-ink">
+            What Was Engineered
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
             {project.description}
           </p>
         </section>
+      </div>
 
-        <section class="glass rounded-3xl p-7">
-          <h2 class="font-display text-xl font-semibold text-ink">Architecture</h2>
-          <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+      {/* System Architecture Blueprint */}
+      <section aria-labelledby="arch-heading" class="mt-12">
+        <div class="glass rounded-3xl p-7 sm:p-8">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent-cyan">
+            03 · System Blueprint
+          </p>
+          <h2 id="arch-heading" class="mt-2 font-display text-2xl font-bold text-ink sm:text-3xl">
+            Architecture &amp; Technical Layers
+          </h2>
+          <p class="mt-3 max-w-3xl text-sm leading-relaxed text-ink-muted sm:text-base">
             {project.architecture}
           </p>
+
+          <div class="mt-7 grid gap-4 md:grid-cols-3">
+            {project.layers.map((layer) => (
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+                <p class="font-mono text-xs font-semibold uppercase tracking-wider text-accent-cyan">
+                  {layer.layer}
+                </p>
+                <p class="mt-1.5 font-mono text-[11px] text-ink">
+                  {layer.stack}
+                </p>
+                <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">
+                  {layer.summary}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Modules & Highlights */}
+      <div class="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+        <section class="glass rounded-3xl p-7">
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent-cyan">
+            04 · Impact &amp; Execution
+          </p>
+          <h2 class="mt-2 font-display text-2xl font-semibold text-ink">
+            Key Engineering Highlights
+          </h2>
+          <ol class="mt-5 space-y-4">
+            {project.highlights.map((item, idx) => (
+              <li class="flex gap-3.5">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-accent-cyan/30 bg-accent-cyan/10 font-mono text-xs font-semibold text-accent-cyan">
+                  0{idx + 1}
+                </span>
+                <p class="pt-0.5 text-sm leading-relaxed text-ink-muted sm:text-base">
+                  {item}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section class="glass flex flex-col justify-between rounded-3xl p-7">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.18em] text-accent-violet">
+              05 · Capabilities
+            </p>
+            <h2 class="mt-2 font-display text-2xl font-semibold text-ink">
+              Modules Built
+            </h2>
+            <ul class="mt-4 space-y-2.5 text-sm text-ink-muted">
+              {project.modules.map((mod) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-cyan" />
+                  <span>{mod}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mt-6 border-t border-white/10 pt-5">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-ink-faint">
+              Complete Tech Stack
+            </h3>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              {project.tech.map((t) => (
+                <li class="rounded-md bg-white/5 px-2.5 py-1 font-mono text-xs text-ink-muted">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       </div>
 
-      <section class="glass mt-6 rounded-3xl p-7">
-        <h2 class="font-display text-xl font-semibold text-ink">Key Engineering Highlights</h2>
-        <ul class="mt-4 space-y-2.5 text-sm text-ink-muted">
-          {project.highlights.map((item) => (
-            <li class="flex gap-2.5">
-              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-cyan" />
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-
-        <h3 class="mt-6 font-mono text-xs uppercase tracking-wider text-ink-faint">
-          Technologies Used
-        </h3>
-        <ul class="mt-3 flex flex-wrap gap-2">
-          {project.tech.map((t) => (
-            <li class="rounded-md bg-white/5 px-3 py-1 font-mono text-xs text-ink-muted">
-              {t}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <aside class="glass mt-8 flex flex-col items-start justify-between gap-4 rounded-3xl p-6 sm:flex-row sm:items-center">
+      {/* Author & Conversion Banner */}
+      <aside class="glass mt-10 flex flex-col items-start justify-between gap-5 rounded-3xl p-7 sm:flex-row sm:items-center">
         <div>
-          <p class="font-mono text-xs uppercase tracking-wider text-accent-cyan">Author</p>
-          <p class="mt-1 font-display text-lg font-semibold text-ink">
+          <p class="font-mono text-xs uppercase tracking-wider text-accent-cyan">
+            Engineered By
+          </p>
+          <p class="mt-1 font-display text-xl font-semibold text-ink">
             {site.name} ({site.brand})
           </p>
           <p class="text-sm text-ink-muted">
             {site.role} · {site.location}
           </p>
         </div>
-        <a
-          href="/#contact"
-          class="rounded-full border border-accent-cyan/40 px-5 py-2.5 text-sm font-medium text-accent-cyan hover:bg-accent-cyan/10"
-        >
-          Discuss a similar build
-        </a>
+        <div class="flex flex-wrap gap-3">
+          <a
+            href={`mailto:${site.email}?subject=${encodeURIComponent(`Similar project to ${project.title}`)}`}
+            class="rounded-full bg-gradient-to-r from-accent-cyan to-accent-violet px-5 py-2.5 text-sm font-semibold text-[#05060a]"
+          >
+            Discuss a similar build
+          </a>
+          <a
+            href="/services"
+            class="rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-ink hover:border-accent-cyan/50"
+          >
+            Explore Services
+          </a>
+        </div>
       </aside>
+
+      {/* Prev / Next Navigation */}
+      <nav aria-label="Adjacent case studies" class="mt-10 grid gap-4 sm:grid-cols-2">
+        <a
+          href={`/projects/${prevProject.slug}`}
+          class="glass group rounded-2xl p-5 transition-transform hover:-translate-y-0.5"
+        >
+          <span class="font-mono text-xs text-ink-faint">← Previous Case Study</span>
+          <p class="mt-1 font-display text-lg font-semibold text-ink transition-colors group-hover:text-accent-cyan">
+            {prevProject.title}
+          </p>
+          <p class="mt-1 text-xs text-ink-muted">{prevProject.category}</p>
+        </a>
+
+        <a
+          href={`/projects/${nextProject.slug}`}
+          class="glass group rounded-2xl p-5 text-left transition-transform hover:-translate-y-0.5 sm:text-right"
+        >
+          <span class="font-mono text-xs text-ink-faint">Next Case Study →</span>
+          <p class="mt-1 font-display text-lg font-semibold text-ink transition-colors group-hover:text-accent-cyan">
+            {nextProject.title}
+          </p>
+          <p class="mt-1 text-xs text-ink-muted">{nextProject.category}</p>
+        </a>
+      </nav>
     </article>
 
-    <section aria-labelledby="more-projects" class="mt-16">
+    {/* More Case Studies */}
+    <section aria-labelledby="more-projects" class="mt-16 max-w-5xl">
       <h2 id="more-projects" class="font-display text-2xl font-bold">
         More Case Studies
       </h2>
@@ -182,7 +353,10 @@ const projectSchemas: Record<string, unknown>[] = [
             href={`/projects/${item.slug}`}
             class="glass block rounded-2xl p-5 transition-transform hover:-translate-y-1"
           >
-            <h3 class="font-display text-lg font-semibold text-ink">{item.title}</h3>
+            <p class="font-mono text-[11px] uppercase tracking-wider text-accent-cyan">
+              {item.category}
+            </p>
+            <h3 class="mt-1.5 font-display text-lg font-semibold text-ink">{item.title}</h3>
             <p class="mt-1.5 text-sm text-ink-muted line-clamp-2">{item.summary}</p>
             <span class="mt-3 inline-block font-mono text-xs text-accent-cyan">
               View case study →
