@@ -1347,9 +1347,9 @@ function CleanSpaceScene() {
       </group>
 
       {/* 7. Occasional Shooting Stars (Toota Tara) */}
-      <ShootingStar id={1} planetColliders={displayPlanets} droidColliders={droidPositions} onExplode={(x, y, z, color) => triggerExplosion(x, y, z, color, false, false)} />
-      <ShootingStar id={2} planetColliders={displayPlanets} droidColliders={droidPositions} onExplode={(x, y, z, color) => triggerExplosion(x, y, z, color, false, false)} />
-      <ShootingStar id={3} planetColliders={displayPlanets} droidColliders={droidPositions} onExplode={(x, y, z, color) => triggerExplosion(x, y, z, color, false, false)} />
+      <ShootingStar id={1} planetColliders={displayPlanets} droidColliders={droidPositions} onExplode={(x, y, z, color) => triggerExplosion(x, y, z, color, false)} />
+      <ShootingStar id={2} planetColliders={displayPlanets} droidColliders={droidPositions} onExplode={(x, y, z, color) => triggerExplosion(x, y, z, color, false)} />
+      <ShootingStar id={3} planetColliders={displayPlanets} droidColliders={droidPositions} onExplode={(x, y, z, color) => triggerExplosion(x, y, z, color, false)} />
 
       {/* 6. Sparkles points */}
       <points ref={sparklesPointsRef}>

@@ -40,7 +40,7 @@ export default function Hero() {
             <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-cyan" />
           </span>
           <span>
-            Available for work · <strong className="font-medium text-ink">{site.brand}</strong> · {site.location}
+            Available for freelance &amp; software projects · <strong className="font-medium text-ink">{site.brand}</strong> · {site.location}
           </span>
         </p>
 
@@ -54,7 +54,9 @@ export default function Hero() {
         </h1>
 
         <p className="mt-6 max-w-2xl text-lg text-ink-muted sm:text-xl">
-          <span className="text-ink font-medium">{site.role} &amp; Software Developer ({site.brand}).</span>{' '}
+          <span className="text-ink font-medium">
+            Freelance Website, AI &amp; {site.role} ({site.brand}).
+          </span>{' '}
           {site.tagline}
         </p>
 

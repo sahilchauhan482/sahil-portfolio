@@ -26,9 +26,7 @@ export const socials = [
   { label: 'GitHub', href: 'https://github.com/sahilchauhan482', handle: '@sahilchauhan482' },
   { label: 'Email', href: 'mailto:sahilchauhan482@gmail.com', handle: 'sahilchauhan482@gmail.com' },
   { label: 'Instagram', href: 'https://www.instagram.com/sahil_chauhan_1995/', handle: '@sahil_chauhan_1995' },
-  { label: 'Facebook', href: 'https://www.facebook.com/sahil.rana.77770194/about', handle: '@sahil.rana.77770194' },
   { label: 'WhatsApp', href: 'https://wa.me/918708634845', handle: '+918708634845' },
-  { label: 'Snapchat', href: 'https://www.snapchat.com/@sahil_snap2203', handle: '@sahil_snap2203' },
 ];
 
 // Hero ke neeche chalne wale stats (badal sakte ho)
@@ -42,9 +40,9 @@ export const about = {
   heading: 'From logistics floors to production code.',
   // Ye summary resume se banayi hai — freely edit karo
   body: [
-    'I am Sahil Chauhan, a Full-Stack Developer and the creator behind SahilTech. Currently engineering enterprise software at Business WebSoft Pvt Ltd, I build robust, scalable web solutions using Angular, .NET Core, and CQRS architecture.',
+    'I am Sahil Chauhan (SahilTech), a Freelance & Full-Stack Software Developer based in Mohali, Punjab, India. Currently engineering enterprise software at Business WebSoft Pvt Ltd, I also take on freelance website development, AI automation, and technical SEO projects using Angular, .NET Core, React, Next.js, and Astro.',
     'My path is a little different: before writing code full-time, I spent nearly 6 years as a Last-Mile Operations Team Lead at Delhivery, managing complex workflows and large cross-functional teams. That operational discipline now shapes how I ship software — reliable, well-structured, and built to scale.',
-    'I trained in .NET at CS Soft Solutions and Softwiz Infotech before moving into full-stack development. I care about clean architecture, thoughtful UX, and code that holds up under real-world load.',
+    'I trained in .NET at CS Soft Solutions and Softwiz Infotech before moving into full-stack engineering. Beyond core web and enterprise APIs, I build AI model orchestration pipelines, custom chatbots, and high-speed websites engineered for Core Web Vitals and Google Search / AI Overview visibility.',
   ],
 };
 
@@ -57,12 +55,12 @@ export const skills = [
     items: ['Angular', 'React', 'Next.js', 'Astro', 'TypeScript', 'JavaScript', 'RxJS', 'Tailwind CSS', 'HTML5 / CSS3'],
   },
   {
-    group: 'Backend & Mobile',
-    items: ['.NET Core / C#', 'CQRS', 'Node.js', 'REST APIs', 'Entity Framework', 'SQL Server', 'MongoDB', 'Flutter'],
+    group: 'Backend, AI & Mobile',
+    items: ['.NET Core / C#', 'CQRS', 'Node.js', 'AI & LLM Integration', 'REST APIs', 'Entity Framework', 'SQL Server', 'MongoDB', 'Flutter'],
   },
   {
-    group: 'Practices & Architecture',
-    items: ['Full-Stack Development', 'Clean Architecture', 'Repository Pattern', 'Git & CI/CD', 'Agile', 'Team Leadership'],
+    group: 'SEO, Architecture & Freelance',
+    items: ['Full-Stack Development', 'Technical SEO & AEO', 'Core Web Vitals', 'Clean Architecture', 'Git & CI/CD', 'Team Leadership'],
   },
 ];
 
@@ -313,69 +311,184 @@ export const faqs: FaqItem[] = [
   {
     question: 'Who is Sahil Chauhan (SahilTech)?',
     answer:
-      'Sahil Chauhan — known online as SahilTech (sahiltech.in) — is a Full-Stack Software & Web Developer based in Mohali, Punjab, India. He currently builds enterprise software at Business WebSoft Pvt Ltd using Angular, .NET Core (C#), and CQRS architecture, backed by nearly 6 years of prior operations leadership at Delhivery.',
+      'Sahil Chauhan — known online as SahilTech (sahiltech.in) — is a Freelance & Full-Stack Software & Web Developer based in Mohali, Punjab, India. He builds enterprise software at Business WebSoft Pvt Ltd using Angular, .NET Core (C#), and CQRS architecture, and delivers freelance web apps, AI workflows, and technical SEO.',
   },
   {
-    question: 'What technologies and frameworks does Sahil Chauhan specialize in?',
+    question: 'What freelance services does Sahil Chauhan offer in Mohali & Chandigarh?',
     answer:
-      'Sahil specializes in full-stack web and application engineering with .NET Core / C#, Angular, React, Next.js, Astro, TypeScript, Node.js, Flutter, SQL Server, MongoDB, CQRS, and Clean Architecture.',
+      'SahilTech provides freelance full-stack website and web app development (.NET Core, Angular, React, Next.js, Astro), AI workflow & chatbot integration, Technical SEO & Core Web Vitals optimization (AEO/GEO), and custom business SaaS portals for clients in Mohali, Chandigarh, India, and worldwide.',
   },
   {
-    question: 'What kind of projects has SahilTech delivered?',
+    question: 'Does SahilTech build AI automation and SEO-ready websites?',
     answer:
-      'Sahil has engineered multi-location SaaS platforms, enterprise supply-chain portals, and high-speed websites including OperHQ, SKUVelocity, Estyro Platform, Reelyx Web Portal, Daksh Properties, Lakhdata Computer Care (LCC), and Nagar Survey Management System.',
+      'Yes. Sahil engineers AI orchestration dashboards, LLM API integrations, and automated publishing pipelines (like Reelyx Web Portal), alongside sub-second Astro/Next.js websites structured with Schema.org JSON-LD, WebP assets, and Google Search / AI Overview optimization.',
   },
   {
-    question: 'Can I hire Sahil Chauhan for full-stack software or web development?',
+    question: 'Can I hire Sahil Chauhan as a freelance website or software developer?',
     answer:
-      'Yes. SahilTech is available for full-stack web application builds, .NET & Angular/React enterprise architecture, SaaS MVP development, and technical consulting in Mohali, Chandigarh, across India, and remotely worldwide. Reach out via sahilchauhan482@gmail.com or LinkedIn.',
+      'Yes. SahilTech is available for freelance websites, MVP SaaS builds, .NET & Angular/React enterprise modules, AI integration, and Technical SEO audits. Reach out directly at sahilchauhan482@gmail.com, +91 8708634845, or via /services.',
   },
 ];
 
 export interface ServiceItem {
+  slug: string;
   title: string;
   subtitle: string;
+  seoTitle: string;
+  seoDescription: string;
+  tagline: string;
   description: string;
   deliverables: string[];
+  useCases: string[];
   stack: string[];
+  relatedProjectSlugs: string[];
+  faqs: FaqItem[];
 }
 
 export const services: ServiceItem[] = [
   {
-    title: 'Full-Stack Web Applications',
-    subtitle: 'End-to-End SaaS & Business Portals',
+    slug: 'freelance-web-developer-mohali',
+    title: 'Freelance Website & Full-Stack Development',
+    subtitle: 'Freelance Web Developer · Mohali, Chandigarh & Remote',
+    seoTitle: 'Freelance Website & Full-Stack Developer in Mohali | Sahil Chauhan (SahilTech)',
+    seoDescription:
+      'Hire Sahil Chauhan (SahilTech), an independent freelance website & full-stack software developer in Mohali and Chandigarh building fast business sites, SaaS portals, and custom web apps.',
+    tagline: 'Custom business websites, SaaS MVPs, and web applications engineered directly by a full-stack developer — no agency middlemen.',
     description:
-      'Scalable, responsive web applications built from database schema to pixel-accurate frontend UI, engineered for reliability under real production workloads.',
+      'Whether you need a high-converting business website in Mohali/Chandigarh or a scalable SaaS web application for global users, I handle architecture, database design, APIs, responsive UI, deployment, and post-launch optimization end-to-end.',
     deliverables: [
-      'Multi-tenant SaaS dashboards and admin consoles',
-      'Role-based authentication, JWT & security hardening',
-      'API integration, background queues, and audit workflows',
+      'Custom business websites, landing pages, and CMS portals (Sanity / Astro / Next.js)',
+      'Multi-tenant SaaS dashboards, booking systems, and admin panels',
+      'Clean responsive UI tailored for mobile, tablet, and desktop speed',
+      'End-to-end deployment on Vercel / cloud hosting with analytics and SSL',
     ],
-    stack: ['Angular', 'React', 'Next.js', '.NET Core', 'Node.js', 'SQL Server'],
+    useCases: [
+      'Local Mohali & Chandigarh businesses needing fast, SEO-ready custom websites',
+      'Founders launching SaaS MVPs without bloated agency retainers',
+      'Companies upgrading slow WordPress templates to modern React/Astro stacks',
+    ],
+    stack: ['Astro', 'React', 'Next.js', 'Angular', '.NET Core', 'Node.js', 'Tailwind CSS'],
+    relatedProjectSlugs: ['daksh-properties', 'lakhdata-computer-care', 'operhq'],
+    faqs: [
+      {
+        question: 'Why hire a freelance full-stack developer instead of a traditional agency?',
+        answer:
+          'Working directly with Sahil Chauhan (SahilTech) gives you direct engineer-to-founder communication, clean production code instead of generic templates, faster iterations, and transparent pricing.',
+      },
+      {
+        question: 'Do you take freelance web development projects in Mohali and Chandigarh?',
+        answer:
+          'Yes — based in Mohali (Tricity), I work closely with businesses across Mohali, Chandigarh, and Panchkula, as well as remote clients worldwide.',
+      },
+    ],
   },
   {
-    title: '.NET Core & CQRS Enterprise Backends',
-    subtitle: 'Clean Architecture & High-Throughput APIs',
+    slug: 'ai-development-automation',
+    title: 'AI Development, Agents & Workflow Automation',
+    subtitle: 'LLM APIs, AI Orchestration & Smart Chatbots',
+    seoTitle: 'Freelance AI Developer & Automation Engineer | Sahil Chauhan (SahilTech)',
+    seoDescription:
+      'Custom AI integration, LLM orchestration dashboards, automated content pipelines, and portfolio/business AI chatbots built by Full-Stack Developer Sahil Chauhan (SahilTech).',
+    tagline: 'Turn manual operations into reliable AI-powered workflows, smart assistants, and multi-model automation pipelines.',
     description:
-      'Maintainable C# / .NET Core backends structured with Clean Architecture, CQRS, and Repository patterns so complex enterprise logic stays testable and fast.',
+      'I integrate production LLM APIs and automation engines directly into your existing web applications — from conversational customer/portfolio assistants to scheduled AI content pipelines and intelligent data workflows.',
     deliverables: [
-      'RESTful APIs with strict DTO contracts and validation',
-      'CQRS read/write separation and SQL Server query optimization',
-      'Unit-tested domain services and legacy .NET modernization',
+      'Custom AI chatbots & interactive assistant widgets embedded cleanly into web apps',
+      'Multi-model AI orchestration dashboards, prompt pipelines, and automated schedulers',
+      'REST/Webhook integrations connecting LLMs with your CRM, database, or publishing flow',
+      'Structured output validation, rate-limit handling, and reliable error recovery',
     ],
-    stack: ['.NET Core / C#', 'CQRS', 'Entity Framework', 'SQL Server', 'REST APIs'],
+    useCases: [
+      'Businesses automating content workflows, lead qualification, or support triage',
+      'SaaS products adding AI copilots, structured extraction, or natural-language search',
+      'Operations teams eliminating repetitive manual reporting and scheduling',
+    ],
+    stack: ['TypeScript', 'React', 'Node.js', '.NET Core', 'AI Orchestration', 'REST APIs'],
+    relatedProjectSlugs: ['reelyx-web-portal', 'interactive-3d-portfolio'],
+    faqs: [
+      {
+        question: 'Can you integrate AI features into an existing website or .NET / React app?',
+        answer:
+          'Yes. I build modular AI endpoints and frontend interfaces that plug into your existing backend, database, and authentication without rewriting your platform.',
+      },
+      {
+        question: 'What AI systems have you already shipped?',
+        answer:
+          'Projects like Reelyx Web Portal (AI content orchestration and automated publishing workflows) and custom interactive AI chat experiences.',
+      },
+    ],
   },
   {
-    title: 'High-Speed Business Websites & SEO Architecture',
-    subtitle: 'Sub-Second Static Sites & Technical SEO',
+    slug: 'technical-seo-aeo-optimization',
+    title: 'Technical SEO, Speed & AI Search Optimization (AEO/GEO)',
+    subtitle: 'Core Web Vitals, Schema.org & Google Search Readiness',
+    seoTitle: 'Freelance Technical SEO & Website Speed Specialist | SahilTech (Mohali)',
+    seoDescription:
+      'Technical SEO audits, Server-Side Rendering (SSR) fixes, Core Web Vitals optimization, WebP asset pipelines, Schema.org JSON-LD, and AI Search (AEO/GEO) setup by Sahil Chauhan.',
+    tagline: 'Code-level SEO that fixes what plugins miss: SSR crawlability, Core Web Vitals, Schema graphs, and AI Overview visibility.',
     description:
-      'Conversion-focused websites built with Astro and modern frontend tooling, tuned for Core Web Vitals, Semantic HTML, and Google structured data.',
+      'Modern JavaScript websites often fail on Google because search bots see blank SSR HTML, layout shifts (CLS), oversized images, or broken structured data. I engineer technical SEO directly into your codebase so Google Search and AI Overviews understand and rank your business.',
     deliverables: [
-      'Astro / Next.js websites with WebP asset pipelines',
-      'Headless CMS integration (Sanity CMS) for instant editing',
-      'Schema.org JSON-LD, XML sitemaps, and clean accessibility',
+      'Full technical audit for SSR rendering, canonicals, robots.txt, and broken links',
+      'Core Web Vitals tuning (LCP, CLS, INP) and automated WebP image optimization',
+      'Rich JSON-LD Schema graphs (Person, Organization, ProfessionalService, FAQPage, SoftwareApplication)',
+      'Multi-page XML sitemaps and AEO/GEO structuring for Google AI Overviews',
     ],
-    stack: ['Astro', 'React', 'Tailwind CSS', 'TypeScript', 'Sanity CMS', 'GSAP'],
+    useCases: [
+      'React, Next.js, Angular, or Astro websites stuck on Page 2 or failing indexing',
+      'Local Mohali/Chandigarh service businesses wanting clean Google Search & Maps visibility',
+      'Founders rebuilding bloated sites for sub-second speed and higher organic CTR',
+    ],
+    stack: ['Astro', 'Next.js', 'Schema.org JSON-LD', 'Core Web Vitals', 'Google Search Console', 'WebP'],
+    relatedProjectSlugs: ['interactive-3d-portfolio', 'daksh-properties', 'lakhdata-computer-care'],
+    faqs: [
+      {
+        question: 'How is Technical SEO different from basic keyword SEO?',
+        answer:
+          'Technical SEO fixes the underlying code — SSR HTML visibility, zero layout shift, clean semantic headings, XML sitemaps, and valid JSON-LD schemas — without which Google cannot properly index or trust your content.',
+      },
+      {
+        question: 'What is AEO / GEO optimization?',
+        answer:
+          'Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) structure your facts, FAQs, and entity schema so Google AI Overviews and AI assistants cite your brand accurately.',
+      },
+    ],
+  },
+  {
+    slug: 'enterprise-dotnet-angular-react',
+    title: '.NET Core, CQRS, Angular & React Engineering',
+    subtitle: 'Enterprise Backends & Scalable Frontends',
+    seoTitle: 'Freelance .NET Core, Angular & React Developer | Sahil Chauhan (SahilTech)',
+    seoDescription:
+      'Clean Architecture .NET Core (C#) APIs, CQRS systems, Angular enterprise dashboards, and React/Flutter cross-platform apps engineered by Sahil Chauhan in Mohali, India.',
+    tagline: 'Production-grade C# / .NET Core backends and Angular or React frontends built for high-throughput enterprise workloads.',
+    description:
+      'Backed by enterprise engineering experience on supply-chain and multi-location platforms, I build maintainable .NET Core APIs using Clean Architecture and CQRS paired with strongly typed Angular or React frontends.',
+    deliverables: [
+      'RESTful .NET Core / C# APIs using Clean Architecture, CQRS, and Repository patterns',
+      'Enterprise Angular & React/TypeScript admin consoles, data grids, and role permissions',
+      'SQL Server & MongoDB schema design, query optimization, and worker queues',
+      'Cross-platform Flutter mobile clients backed by shared .NET APIs',
+    ],
+    useCases: [
+      'Companies needing reliable .NET + Angular/React contract engineering capacity',
+      'ERP, CRM, inventory, purchase order, and multi-location management systems',
+      'Refactoring tightly coupled legacy backends into clean, unit-tested services',
+    ],
+    stack: ['.NET Core / C#', 'CQRS', 'Angular', 'React', 'Entity Framework', 'SQL Server', 'Flutter'],
+    relatedProjectSlugs: ['skuvelocity', 'estyro-platform', 'voucher-entry-system'],
+    faqs: [
+      {
+        question: 'Why do you use CQRS and Clean Architecture for enterprise apps?',
+        answer:
+          'CQRS separates complex write commands from fast read queries, while Clean Architecture keeps domain logic independent of frameworks — making enterprise software easier to scale, test, and maintain.',
+      },
+      {
+        question: 'Can you build both web admin panels and mobile apps on one backend?',
+        answer:
+          'Yes — as implemented in platforms like Estyro, I design unified .NET REST APIs with JWT authentication that serve both React/Angular web portals and Flutter mobile apps.',
+      },
+    ],
   },
 ];
 

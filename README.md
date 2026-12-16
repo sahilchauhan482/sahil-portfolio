@@ -1,102 +1,130 @@
-# Sahil Chauhan — Portfolio
+# Sahil Chauhan — Portfolio (SahilTech)
 
-A 3D animated, SEO-optimised personal portfolio built with **Next.js 14 + TypeScript + React-Three-Fiber + Framer Motion + Tailwind**.
+A fast, SEO-focused personal portfolio for **Sahil Chauhan (SahilTech)**, a Full-Stack Developer based in Mohali, India.
 
-Dark-luxury design, animated 3D hero, smooth scroll reveals, and structured data so Google can rank your name.
+Built with **Astro 7**, React islands, Tailwind CSS, React Three Fiber, and Framer Motion. The site stays mostly static, with one on-demand server route for the Gemini-powered portfolio assistant.
 
 ---
 
-## 🚀 Chalane ka tareeka (Run locally)
+## 🚀 Local development
 
 ```bash
-npm install        # ek baar dependencies install karo
-npm run dev        # http://localhost:3000 pe khulega
+npm install
+cp .env.example .env   # Windows PowerShell: Copy-Item .env.example .env
+npm run dev            # http://localhost:4321
 ```
 
-Production build test karne ke liye:
+Production build:
 
 ```bash
 npm run build
-npm run start
 ```
 
----
+For a full local test of the server route, use `npm run dev` (the Vercel adapter's server build is designed for Vercel's runtime).
 
-## ✏️ Apna content kaise badlein (IMPORTANT)
-
-**Sirf ek file edit karni hai:** [`lib/data.ts`](lib/data.ts)
-
-Usme sab kuch hai — naam, tagline, about, skills, experience, projects, contact.
-Comments Hindi me likhe hain, follow karte jao. Code haath lagane ki zarurat nahi.
-
-### Photo lagana
-1. Apni photo ka naam `profile.jpg` rakho
-2. Use `public/` folder me daalo → `public/profile.jpg`
-3. `lib/data.ts` me `photo: '/profile.svg'` ko `photo: '/profile.jpg'` kar do
-
-> Tip: Hero ke liye ek close-up / half-body photo (plain ya blurred background) best lagti hai.
-
-### Resume lagana
-Apna resume `public/resume.pdf` naam se daal do — "Download résumé" button apne aap kaam karega.
-
-### Projects badalna
-`lib/data.ts` me `projects` array hai. Har project me `title`, `description`, `tech`, `live`, `github`, aur optional `image` hai.
-- Project image ke liye: `public/projects/` me daalo, phir `image: '/projects/tumhari-image.jpg'`
-- `live` aur `github` me `'#'` ko apne real links se replace karo.
+`npm run lint` runs `astro check` (TypeScript + Astro diagnostics).
 
 ---
 
-## 🌐 Deploy karna (Vercel — free)
+## 🔐 Environment variables
 
-1. Is folder ko GitHub pe push karo (ek naya repo banao).
-2. [vercel.com](https://vercel.com) pe jao → GitHub se login karo.
-3. **Add New → Project** → apna repo select karo → **Deploy**.
-4. 1-2 minute me live! URL milega jaise `sahil-chauhan.vercel.app`.
+Copy `.env.example` to `.env` and fill in only what you need.
 
-### Deploy ke baad (SEO ke liye zaroori)
-1. `lib/data.ts` me `site.url` ko apne asli URL se update karo (jaise `https://sahil-chauhan.vercel.app`).
-2. Dobara push karo (Vercel auto-redeploy karega).
-3. [Google Search Console](https://search.google.com/search-console) pe apna site add karo aur `sitemap.xml` submit karo.
-   Isse Google jaldi index karega aur tumhare naam pe ranking start hogi.
+### Gemini AI chat (required for the chatbot)
+
+```ini
+GEMINI_API_KEY=your-key-from-google-ai-studio
+GEMINI_MODEL=gemini-3.1-flash-lite
+```
+
+- Get a key from [Google AI Studio](https://aistudio.google.com/apikey).
+- **Never** prefix the key with `PUBLIC_`. It is read only by `src/pages/api/chat.ts` on the server.
+- `.env` is git-ignored. Do not commit it.
+- `GEMINI_MODEL` is optional. `gemini-3.1-flash-lite` is the fast/cheap default; you can switch to another model available to your key (for example `gemini-3-flash-preview`) without changing code.
+
+### Visitor globe (optional)
+
+```ini
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key
+```
+
+Without these, the globe falls back gracefully.
+
+---
+
+## ✏️ Editing content
+
+Almost everything lives in **[`src/lib/data.ts`](src/lib/data.ts)**: name, tagline, about, skills, experience, projects, services, FAQ, education, social links, and contact details.
+
+- **Photo:** put your image at `public/profile.jpg`.
+- **Résumé:** put your PDF at `public/resume.pdf`. The download button uses `site.resumeUrl`.
+- **Projects:** each project has a `slug`, case-study content, `live` URL, and optional `github` URL. Pages are generated from this list.
+- **Social links:** edit the `socials` array. LinkedIn and GitHub are the primary professional links.
+
+---
+
+## 🤖 AI chatbot architecture
+
+- UI: `src/components/PortfolioChat.tsx`
+- Server route: `src/pages/api/chat.ts` (`export const prerender = false`)
+- Prompt + knowledge base: `src/lib/ai-context.ts`, built automatically from `src/lib/data.ts`
+- Deploy adapter: `@astrojs/vercel` in `astro.config.mjs`
+
+The browser calls `/api/chat`; the API key never reaches the browser. The route validates input, limits conversation length, applies a best-effort per-IP rate limit (20 requests / 10 minutes), and caps the model output. Every other page remains statically prerendered.
+
+If `GEMINI_API_KEY` is missing, the chatbot returns a friendly "email Sahil" message instead of failing silently.
+
+---
+
+## ☁️ Deploying to Vercel
+
+1. Push the repo to GitHub.
+2. Import it at [vercel.com/new](https://vercel.com/new).
+3. In **Project → Settings → Environment Variables**, add:
+   - `GEMINI_API_KEY` (Production, Preview, Development)
+   - `GEMINI_MODEL` (optional)
+   - Supabase variables if you use the visitor globe
+4. Deploy. The Astro Vercel adapter writes `.vercel/output`, so `/api/chat` becomes a serverless function while all pages stay static.
+
+> After changing environment variables in Vercel, trigger a new deployment so the function picks them up.
 
 ---
 
 ## 📁 Structure
 
 ```
-app/
-  layout.tsx      # SEO metadata + JSON-LD schema + fonts
-  page.tsx        # saare sections yahan jude hain
-  globals.css     # design tokens + styles
-  sitemap.ts      # auto sitemap
-  robots.ts       # auto robots.txt
-components/
-  Hero3D.tsx      # 3D crystal + particles (React-Three-Fiber)
-  Hero.tsx        # hero section (text + 3D)
-  About.tsx       # photo + bio
-  Skills.tsx
-  Experience.tsx  # timeline
-  Projects.tsx    # project cards
-  Contact.tsx
-  Navbar.tsx / Footer.tsx / Reveal.tsx
-lib/
-  data.ts         # ⭐ SAARA CONTENT YAHAN — sirf ye edit karo
-public/
-  profile.svg     # placeholder photo (apni profile.jpg se replace karo)
+src/
+  pages/
+    index.astro            # main one-page portfolio
+    services.astro         # services page
+    projects/[slug].astro   # project case studies
+    api/chat.ts            # Gemini chat endpoint (server-side)
+  components/              # Hero, About, Skills, Experience, Projects, FAQ, Contact,
+                           # PortfolioChat, VisitorGlobe, 3D scenes, etc.
+  layouts/Layout.astro     # SEO meta, JSON-LD, fonts
+  lib/
+    data.ts                # ⭐ all portfolio content
+    ai-context.ts          # AI system prompt built from data.ts
+    supabase.ts            # visitor globe client
+public/                    # images, profile, resume, sitemap.xml, robots.txt
 ```
 
 ---
 
-## ♿ Features
+## 📈 SEO
 
-- **SEO:** Server-rendered content, JSON-LD Person schema, Open Graph tags, sitemap, robots.
-- **Performance:** 3D lazy-loads, fonts optimised, compositor-friendly animations.
-- **Accessibility:** Semantic HTML, keyboard focus states, `prefers-reduced-motion` respected (3D + animations off for those users).
-- **Responsive:** Mobile menu, fluid typography, works 320px → 4K.
+- Static HTML for every page (no client-side-only content).
+- JSON-LD graph: Person, ProfilePage, WebSite, ProfessionalService, FAQPage, BreadcrumbList, and SoftwareApplication for case studies.
+- `public/sitemap.xml` with all pages, plus `robots.txt`.
+- Canonical URL: `https://sahiltech.in/`.
+
+After deploying, submit the sitemap in Google Search Console and request indexing for the homepage and `/services`.
 
 ---
 
 ## 📝 Notes
 
-- Next.js 14.2.35 me kuch self-hosted DoS advisories hain — Vercel pe deploy karne se ye mitigate ho jaate hain. Future me Next 15 pe upgrade kar sakte ho.
-- Ranking honest expectation: **apne naam** pe #1 realistic hai (schema + Search Console se). Generic keywords pe time + backlinks lagta hai.
+- The chatbot is an AI assistant, not Sahil. It answers from `data.ts` and redirects unknown or personal questions to email.
+- Keep `GEMINI_API_KEY` server-side, set a budget/quota in Google AI Studio, and rotate the key if it is ever exposed.
+- Ranking on your own name is realistic with schema + Search Console. Generic keywords need content and backlinks over time.

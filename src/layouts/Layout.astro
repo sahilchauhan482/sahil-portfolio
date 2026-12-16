@@ -41,10 +41,10 @@ const noFlashScript = `(function(){try{
 
 const themeCss = generateThemeCss();
 const defaultDescription =
-  'Sahil Chauhan (SahilTech) is a Full-Stack Software & Web Developer specializing in .NET Core, Angular, React, Next.js, and CQRS architectures in Mohali, India.';
+  'Sahil Chauhan (SahilTech) is a Freelance & Full-Stack Software and Web Developer in Mohali, India specializing in .NET Core, Angular, React, Next.js, AI automation, and Technical SEO.';
 
 const {
-  title = 'Sahil Chauhan (SahilTech) | Full-Stack Software & Web Developer (.NET, Angular, React)',
+  title = 'Sahil Chauhan (SahilTech) | Freelance Full-Stack & AI Web Developer',
   description = defaultDescription,
   canonicalPath = '/',
   ogImage = `${site.url}/profile.jpg`,
@@ -71,16 +71,15 @@ const coreGraph: Record<string, unknown>[] = [
     '@id': `${site.url}/#person`,
     name: site.name,
     alternateName: ['SahilTech', 'Sahil Tech', 'sahilchauhan482'],
-    jobTitle: 'Full-Stack Software & Web Developer',
+    jobTitle: 'Freelance & Full-Stack Software & Web Developer',
     disambiguatingDescription:
-      'Sahil Chauhan (SahilTech) is a Full-Stack Software & Web Developer specializing in Angular, .NET Core, React, Next.js, and CQRS architecture, based in Mohali, Punjab, India.',
+      'Sahil Chauhan (SahilTech) is a Freelance & Full-Stack Software and Web Developer specializing in Angular, .NET Core, React, Next.js, AI automation, and Technical SEO, based in Mohali, Punjab, India.',
     url: `${site.url}/`,
     image: `${site.url}/profile.jpg`,
     sameAs: [
       'https://www.linkedin.com/in/sahil-chauhan-2107a9169/',
       'https://github.com/sahilchauhan482',
       'https://www.instagram.com/sahil_chauhan_1995/',
-      'https://www.facebook.com/sahil.rana.77770194/about',
     ],
     knowsAbout: [
       '.NET Core',
@@ -96,6 +95,9 @@ const coreGraph: Record<string, unknown>[] = [
       'SQL Server',
       'MongoDB',
       'Full-Stack Software Development',
+      'Freelance Web Development',
+      'AI Integration & Workflow Automation',
+      'Technical SEO & Core Web Vitals',
     ],
     worksFor: {
       '@type': 'Organization',
@@ -168,7 +170,9 @@ if (isHome) {
         { '@type': 'Country', name: 'Worldwide' },
       ],
       knowsAbout: [
-        'Full-Stack Web Development',
+        'Freelance Full-Stack Web Development',
+        'AI Integration & Workflow Automation',
+        'Technical SEO & Core Web Vitals Optimization',
         '.NET Core Software Development',
         'Angular Web Applications',
         'React & Next.js Development',
@@ -225,7 +229,7 @@ const jsonLd = {
 
     {/* Primary SEO Meta Tags */}
     <meta name="description" content={description} />
-    <meta name="keywords" content="Sahil Chauhan, SahilTech, sahiltech.in, Full-Stack Developer, Software Developer, Web Developer, .NET Core, Angular, React, Next.js, TypeScript, CQRS, Mohali, Chandigarh" />
+    <meta name="keywords" content="Sahil Chauhan, SahilTech, sahiltech.in, Freelance Web Developer, Full-Stack Developer, AI Automation Developer, Technical SEO, .NET Core, Angular, React, Next.js, TypeScript, Mohali, Chandigarh" />
     <meta name="author" content={`${site.name} (${site.brand})`} />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <link rel="canonical" href={canonicalUrl} />

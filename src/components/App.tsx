@@ -6,6 +6,7 @@ import Hero from './Hero';
 import About from './About';
 import Skills from './Skills';
 import Experience from './Experience';
+import ServicesSection from './ServicesSection';
 import Projects from './Projects';
 import FAQ from './FAQ';
 import Contact from './Contact';
@@ -25,6 +26,7 @@ export default function App() {
         <Skills />
         <CodeRainReveal />
         <Experience />
+        <ServicesSection />
         <Projects />
         <FAQ />
         <Contact />

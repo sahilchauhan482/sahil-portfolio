@@ -4,9 +4,9 @@ import SubpageHeader from '../components/SubpageHeader.astro';
 import Footer from '../components/Footer';
 import { services, projects, site } from '../lib/data';
 
-const title = 'Full-Stack Web & Software Development Services | Sahil Chauhan (SahilTech)';
+const title = 'Freelance Web Developer, AI & Technical SEO Services | Sahil Chauhan (SahilTech)';
 const description =
-  'Full-stack software engineering, .NET Core CQRS backends, Angular & React enterprise apps, and high-speed Astro websites by Sahil Chauhan (SahilTech) in Mohali & Chandigarh.';
+  'Hire Sahil Chauhan (SahilTech), a Freelance Full-Stack Web Developer in Mohali & Chandigarh specializing in custom websites, AI automation, Technical SEO (AEO/GEO), .NET Core, Angular, and React.';
 
 const serviceSchemas: Record<string, unknown>[] = [
   {
@@ -56,29 +56,30 @@ const serviceSchemas: Record<string, unknown>[] = [
 
     <header class="max-w-3xl">
       <p class="mb-3 font-mono text-sm uppercase tracking-[0.2em] text-accent-cyan">
-        Engineering Services · {site.brand}
+        Freelance &amp; Engineering Services · {site.brand}
       </p>
       <h1 class="font-display text-4xl font-bold leading-tight sm:text-5xl">
-        Full-Stack Software &amp; <span class="text-gradient">Web Development</span>
+        Freelance Web Development, <span class="text-gradient">AI Automation &amp; Technical SEO</span>
       </h1>
       <p class="mt-5 text-lg leading-relaxed text-ink-muted">
-        I help startups, SaaS teams, and businesses in Mohali, Chandigarh, and worldwide ship fast,
-        maintainable web applications with <strong class="text-ink font-medium">.NET Core</strong>,{' '}
-        <strong class="text-ink font-medium">Angular</strong>,{' '}
-        <strong class="text-ink font-medium">React / Next.js</strong>, and{' '}
-        <strong class="text-ink font-medium">Clean Architecture</strong>.
+        I work directly with founders, startups, and businesses in <strong class="text-ink font-medium">Mohali, Chandigarh, and worldwide</strong> as an independent freelance developer — building custom websites,{' '}
+        <strong class="text-ink font-medium">AI-powered workflows</strong>,{' '}
+        <strong class="text-ink font-medium">SEO/AEO-ready architectures</strong>, and enterprise{' '}
+        <strong class="text-ink font-medium">.NET Core, Angular &amp; React</strong> software.
       </p>
     </header>
 
-    <section aria-labelledby="offerings-heading" class="mt-14 grid gap-6 md:grid-cols-3">
-      <h2 id="offerings-heading" class="sr-only">Core Engineering Offerings</h2>
+    <section aria-labelledby="offerings-heading" class="mt-14 grid gap-6 md:grid-cols-2">
+      <h2 id="offerings-heading" class="sr-only">Core Freelance &amp; Engineering Offerings</h2>
       {services.map((service) => (
         <article class="glass flex flex-col rounded-3xl p-7">
           <p class="font-mono text-xs uppercase tracking-wider text-accent-cyan">
             {service.subtitle}
           </p>
           <h3 class="mt-2 font-display text-2xl font-semibold text-ink">
-            {service.title}
+            <a href={`/services/${service.slug}`} class="transition-colors hover:text-accent-cyan">
+              {service.title}
+            </a>
           </h3>
           <p class="mt-3 text-sm leading-relaxed text-ink-muted">
             {service.description}
@@ -93,13 +94,21 @@ const serviceSchemas: Record<string, unknown>[] = [
             ))}
           </ul>
 
-          <ul class="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-5">
-            {service.stack.map((tech) => (
-              <li class="rounded-md bg-white/5 px-2.5 py-1 font-mono text-xs text-ink-muted">
-                {tech}
-              </li>
-            ))}
-          </ul>
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+            <ul class="flex flex-wrap gap-2">
+              {service.stack.slice(0, 5).map((tech) => (
+                <li class="rounded-md bg-white/5 px-2.5 py-1 font-mono text-xs text-ink-muted">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+            <a
+              href={`/services/${service.slug}`}
+              class="font-mono text-xs font-medium text-accent-cyan hover:underline"
+            >
+              View service details →
+            </a>
+          </div>
         </article>
       ))}
     </section>
