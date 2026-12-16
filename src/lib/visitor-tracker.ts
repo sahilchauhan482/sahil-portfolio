@@ -33,6 +33,9 @@ async function fetchCurrentLocation(): Promise<LocationData | null> {
 
 // Log this visitor to Supabase (throttled: once per day per browser)
 export async function logVisitor(): Promise<LocationData | null> {
+  // Without Supabase there is nothing to log — skip the IP lookup entirely.
+  if (!supabase) return null;
+
   // Check throttle (localStorage)
   const lastLogged = localStorage.getItem(VISITOR_CACHE_KEY);
   if (lastLogged) {
@@ -45,11 +48,6 @@ export async function logVisitor(): Promise<LocationData | null> {
 
   const location = await fetchCurrentLocation();
   if (!location) return location;
-
-  // If Supabase is not configured, return location without logging
-  if (!supabase) {
-    return location;
-  }
 
   try {
     // Insert visitor record

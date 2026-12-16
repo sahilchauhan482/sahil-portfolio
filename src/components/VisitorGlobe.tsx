@@ -65,7 +65,9 @@ function GlobeDot({ country, city, lat, lng, isYou = false }: {
   );
 }
 
-export default function VisitorGlobe() {
+// Visitor globe only works when Supabase is configured. Without env vars,
+// render nothing at all (no broken button, no third-party IP lookup).
+function VisitorGlobePanel() {
   const { soundEnabled } = useTheme();
   const [open, setOpen] = useState(false);
   const [visitors, setVisitors] = useState<VisitorRow[]>([]);
@@ -235,11 +237,15 @@ export default function VisitorGlobe() {
               {currentLocation
                 ? `📍 You: ${currentLocation.city}, ${currentLocation.country}`
                 : '📍 Locating you...'}
-              {!supabase && ' · ⚠️ Supabase not configured'}
             </p>
           </motion.div>
         )}
       </AnimatePresence>
     </>
   );
+}
+
+export default function VisitorGlobe() {
+  if (!supabase) return null;
+  return <VisitorGlobePanel />;
 }
