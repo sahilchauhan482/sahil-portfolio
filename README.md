@@ -34,13 +34,13 @@ Copy `.env.example` to `.env` and fill in only what you need.
 
 ```ini
 GEMINI_API_KEY=your-key-from-google-ai-studio
-GEMINI_MODEL=gemini-3.1-flash-lite
+GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 - Get a key from [Google AI Studio](https://aistudio.google.com/apikey).
 - **Never** prefix the key with `PUBLIC_`. It is read only by `src/pages/api/chat.ts` on the server.
 - `.env` is git-ignored. Do not commit it.
-- `GEMINI_MODEL` is optional. `gemini-3.1-flash-lite` is the fast/cheap default; you can switch to another model available to your key (for example `gemini-3-flash-preview`) without changing code.
+- `GEMINI_MODEL` is optional. `gemini-3.5-flash-lite` is the fast/cheap default; you can switch to a higher-quality model such as `gemini-3.5-flash` without changing code.
 
 ### Visitor globe (optional)
 

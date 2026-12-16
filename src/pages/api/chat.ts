@@ -4,7 +4,7 @@ import { buildSystemPrompt } from '../../lib/ai-context';
 // This endpoint runs on demand (Vercel Function), while every page stays static.
 export const prerender = false;
 
-const DEFAULT_MODEL = 'gemini-3.1-flash-lite';
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 const MAX_MESSAGES = 8;
 const MAX_MESSAGE_CHARS = 800;
 const MAX_BODY_BYTES = 16_000;
