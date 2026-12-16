@@ -1,0 +1,56 @@
+---
+import { site } from '../lib/data';
+
+interface Props {
+  active?: 'services' | 'projects';
+}
+
+const { active } = Astro.props;
+---
+
+<header class="sticky top-0 z-40 border-b border-white/10 bg-base/80 backdrop-blur-xl">
+  <nav aria-label="Subpage navigation" class="section !py-4 flex items-center justify-between gap-4">
+    <a href="/" class="font-display text-lg font-bold tracking-tight text-ink">
+      SC<span class="text-accent-cyan">.</span>{' '}
+      <span class="ml-1 hidden font-mono text-xs font-normal text-ink-muted sm:inline">
+        {site.brand}
+      </span>
+    </a>
+
+    <ul class="flex items-center gap-5 text-sm sm:gap-7">
+      <li>
+        <a href="/" class="text-ink-muted transition-colors hover:text-ink">
+          Home
+        </a>
+      </li>
+      <li>
+        <a
+          href="/#projects"
+          class={active === 'projects' ? 'font-medium text-accent-cyan' : 'text-ink-muted transition-colors hover:text-ink'}
+        >
+          Projects
+        </a>
+      </li>
+      <li>
+        <a
+          href="/services"
+          class={active === 'services' ? 'font-medium text-accent-cyan' : 'text-ink-muted transition-colors hover:text-ink'}
+        >
+          Services
+        </a>
+      </li>
+      <li>
+        <a href="/#contact" class="text-ink-muted transition-colors hover:text-ink">
+          Contact
+        </a>
+      </li>
+    </ul>
+
+    <a
+      href={`mailto:${site.email}`}
+      class="rounded-full border border-accent-cyan/40 px-4 py-2 text-sm font-medium text-accent-cyan transition-all hover:bg-accent-cyan/10"
+    >
+      Let&apos;s talk
+    </a>
+  </nav>
+</header>

@@ -7,6 +7,7 @@ import About from './About';
 import Skills from './Skills';
 import Experience from './Experience';
 import Projects from './Projects';
+import FAQ from './FAQ';
 import Contact from './Contact';
 import Footer from './Footer';
 import DesignSwitcher from './DesignSwitcher';
@@ -25,6 +26,7 @@ export default function App() {
         <CodeRainReveal />
         <Experience />
         <Projects />
+        <FAQ />
         <Contact />
       </main>
       <Footer />

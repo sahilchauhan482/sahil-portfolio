@@ -78,10 +78,15 @@ export default function Projects() {
 
               <div className="flex items-start justify-between gap-3">
                 <h3 className="font-display text-xl font-semibold text-ink">
-                  {p.title}
+                  <a
+                    href={`/projects/${p.slug}`}
+                    className="transition-colors hover:text-accent-cyan"
+                  >
+                    {p.title}
+                  </a>
                 </h3>
                 <div className="flex gap-2 text-ink-faint">
-                  {p.github && (
+                  {p.github && p.github !== '#' && (
                     <a
                       href={p.github}
                       target="_blank"
@@ -92,7 +97,7 @@ export default function Projects() {
                       <GithubIcon />
                     </a>
                   )}
-                  {p.live && (
+                  {p.live && p.live !== '#' && (
                     <a
                       href={p.live}
                       target="_blank"
@@ -108,16 +113,24 @@ export default function Projects() {
 
               <p className="mt-2 flex-1 text-ink-muted">{p.description}</p>
 
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {p.tech.map((t) => (
-                  <li
-                    key={t}
-                    className="rounded-md bg-white/5 px-2.5 py-1 font-mono text-xs text-ink-muted"
-                  >
-                    {t}
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <ul className="flex flex-wrap gap-2">
+                  {p.tech.map((t) => (
+                    <li
+                      key={t}
+                      className="rounded-md bg-white/5 px-2.5 py-1 font-mono text-xs text-ink-muted"
+                    >
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={`/projects/${p.slug}`}
+                  className="font-mono text-xs text-accent-cyan transition-opacity hover:underline"
+                >
+                  Case study →
+                </a>
+              </div>
             </div>
           </Reveal>
         ))}

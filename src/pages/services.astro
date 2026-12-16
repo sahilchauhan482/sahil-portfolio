@@ -1,0 +1,157 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SubpageHeader from '../components/SubpageHeader.astro';
+import Footer from '../components/Footer';
+import { services, projects, site } from '../lib/data';
+
+const title = 'Full-Stack Web & Software Development Services | Sahil Chauhan (SahilTech)';
+const description =
+  'Full-stack software engineering, .NET Core CQRS backends, Angular & React enterprise apps, and high-speed Astro websites by Sahil Chauhan (SahilTech) in Mohali & Chandigarh.';
+
+const serviceSchemas: Record<string, unknown>[] = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: `${site.url}/services` },
+    ],
+  },
+  {
+    '@type': 'ProfessionalService',
+    '@id': `${site.url}/services#service`,
+    name: 'SahilTech — Full-Stack Web & Software Development',
+    provider: { '@id': `${site.url}/#person` },
+    url: `${site.url}/services`,
+    areaServed: ['Mohali', 'Chandigarh', 'India', 'Worldwide'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Software Engineering Services',
+      itemListElement: services.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: s.title,
+          description: s.description,
+        },
+      })),
+    },
+  },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath="/services"
+  extraSchemas={serviceSchemas}
+>
+  <SubpageHeader active="services" />
+
+  <main class="section">
+    <nav aria-label="Breadcrumb" class="mb-6 font-mono text-xs text-ink-faint">
+      <a href="/" class="hover:text-accent-cyan">Home</a>
+      <span class="mx-2">/</span>
+      <span class="text-ink-muted">Services</span>
+    </nav>
+
+    <header class="max-w-3xl">
+      <p class="mb-3 font-mono text-sm uppercase tracking-[0.2em] text-accent-cyan">
+        Engineering Services · {site.brand}
+      </p>
+      <h1 class="font-display text-4xl font-bold leading-tight sm:text-5xl">
+        Full-Stack Software &amp; <span class="text-gradient">Web Development</span>
+      </h1>
+      <p class="mt-5 text-lg leading-relaxed text-ink-muted">
+        I help startups, SaaS teams, and businesses in Mohali, Chandigarh, and worldwide ship fast,
+        maintainable web applications with <strong class="text-ink font-medium">.NET Core</strong>,{' '}
+        <strong class="text-ink font-medium">Angular</strong>,{' '}
+        <strong class="text-ink font-medium">React / Next.js</strong>, and{' '}
+        <strong class="text-ink font-medium">Clean Architecture</strong>.
+      </p>
+    </header>
+
+    <section aria-labelledby="offerings-heading" class="mt-14 grid gap-6 md:grid-cols-3">
+      <h2 id="offerings-heading" class="sr-only">Core Engineering Offerings</h2>
+      {services.map((service) => (
+        <article class="glass flex flex-col rounded-3xl p-7">
+          <p class="font-mono text-xs uppercase tracking-wider text-accent-cyan">
+            {service.subtitle}
+          </p>
+          <h3 class="mt-2 font-display text-2xl font-semibold text-ink">
+            {service.title}
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted">
+            {service.description}
+          </p>
+
+          <ul class="mt-5 flex-1 space-y-2 text-sm text-ink-muted">
+            {service.deliverables.map((item) => (
+              <li class="flex gap-2">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-cyan" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <ul class="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-5">
+            {service.stack.map((tech) => (
+              <li class="rounded-md bg-white/5 px-2.5 py-1 font-mono text-xs text-ink-muted">
+                {tech}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </section>
+
+    <section aria-labelledby="proof-heading" class="mt-16">
+      <h2 id="proof-heading" class="font-display text-2xl font-bold sm:text-3xl">
+        Production Systems Engineered
+      </h2>
+      <p class="mt-2 text-ink-muted">
+        Explore detailed architecture breakdowns across real SaaS, enterprise, and web portals.
+      </p>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.slice(0, 6).map((p) => (
+          <a
+            href={`/projects/${p.slug}`}
+            class="glass block rounded-2xl p-5 transition-transform hover:-translate-y-1"
+          >
+            <h3 class="font-display text-lg font-semibold text-ink">{p.title}</h3>
+            <p class="mt-1.5 text-sm text-ink-muted line-clamp-2">{p.summary}</p>
+            <span class="mt-3 inline-block font-mono text-xs text-accent-cyan">
+              Read case study →
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="glass mt-16 rounded-3xl p-8 sm:p-10 text-center">
+      <h2 class="font-display text-2xl font-bold sm:text-3xl">
+        Need a Full-Stack Engineer for Your Next Release?
+      </h2>
+      <p class="mx-auto mt-3 max-w-xl text-ink-muted">
+        Direct collaboration with Sahil Chauhan — zero agency handoff layers, clean code, and predictable delivery.
+      </p>
+      <div class="mt-7 flex flex-wrap justify-center gap-4">
+        <a
+          href={`mailto:${site.email}`}
+          class="rounded-full bg-gradient-to-r from-accent-cyan to-accent-violet px-7 py-3.5 text-sm font-semibold text-[#05060a]"
+        >
+          Email {site.email}
+        </a>
+        <a
+          href="https://www.linkedin.com/in/sahil-chauhan-2107a9169/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-full border border-white/15 px-7 py-3.5 text-sm font-medium text-ink hover:border-accent-cyan/50"
+        >
+          Connect on LinkedIn
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

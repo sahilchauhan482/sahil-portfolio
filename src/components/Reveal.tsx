@@ -1,6 +1,5 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
 import type { ReactNode } from 'react';
 
 interface RevealProps {
@@ -10,21 +9,10 @@ interface RevealProps {
   as?: 'div' | 'section' | 'li' | 'article';
 }
 
-// Fades + slides content up when it scrolls into view.
-// Automatically disables motion for users who prefer reduced motion.
-export default function Reveal({ children, delay = 0, className, as = 'div' }: RevealProps) {
-  const reduce = useReducedMotion();
-  const MotionTag = motion[as];
-
-  return (
-    <MotionTag
-      className={className}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
-    >
-      {children}
-    </MotionTag>
-  );
+/**
+ * Semantic section wrapper that keeps SSR HTML fully visible (opacity: 1)
+ * for search crawlers and zero Cumulative Layout Shift.
+ */
+export default function Reveal({ children, className, as: Tag = 'div' }: RevealProps) {
+  return <Tag className={className}>{children}</Tag>;
 }

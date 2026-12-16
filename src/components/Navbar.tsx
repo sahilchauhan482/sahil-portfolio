@@ -6,11 +6,13 @@ import { useTheme } from './ThemeProvider';
 import { playMechanicalTick } from '../lib/audio';
 
 const links = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Work', href: '#experience' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'About', href: '/#about' },
+  { label: 'Skills', href: '/#skills' },
+  { label: 'Work', href: '/#experience' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Services', href: '/services' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export default function Navbar() {
@@ -65,7 +67,7 @@ export default function Navbar() {
         className={navStyles.nav}
         style={designId !== 'cyberpunk' && scrolled ? { maxWidth: '1200px' } : undefined}
       >
-        <a href="#top" className={navStyles.logo} onClick={playClick}>
+        <a href="/" className={navStyles.logo} onClick={playClick}>
           {designId === 'cyberpunk' ? (
             <span>./sahil_chauhan.sh</span>
           ) : (

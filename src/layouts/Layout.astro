@@ -1,8 +1,16 @@
 ---
 import { generateThemeCss, defaultDesignId, defaultPaletteId, getDesign, getPalette, designs, palettes } from '../lib/themes';
 import { DESIGN_STORAGE_KEY, PALETTE_STORAGE_KEY } from '../components/ThemeProvider';
-import { site, projects } from '../lib/data';
+import { site, projects, faqs } from '../lib/data';
 import '../styles/globals.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  extraSchemas?: Record<string, unknown>[];
+}
 
 const defDesign = getDesign(defaultDesignId);
 const defPalette = getPalette(defaultPaletteId);
@@ -32,8 +40,172 @@ const noFlashScript = `(function(){try{
 }catch(x){}})();`;
 
 const themeCss = generateThemeCss();
-const { title = "Sahil Chauhan (SahilTech) | Full-Stack Developer (.NET, Angular, React)" } = Astro.props;
-const siteDescription = "Sahil Chauhan (SahilTech) is a Full-Stack Developer specializing in .NET Core, Angular, React, and scalable cloud architectures. View production projects, code, and live apps.";
+const defaultDescription =
+  'Sahil Chauhan (SahilTech) is a Full-Stack Software & Web Developer specializing in .NET Core, Angular, React, Next.js, and CQRS architectures in Mohali, India.';
+
+const {
+  title = 'Sahil Chauhan (SahilTech) | Full-Stack Software & Web Developer (.NET, Angular, React)',
+  description = defaultDescription,
+  canonicalPath = '/',
+  ogImage = `${site.url}/profile.jpg`,
+  extraSchemas = [],
+} = Astro.props;
+
+const normalizedPath = canonicalPath === '/' ? '/' : `/${canonicalPath.replace(/^\/+|\/+$/g, '')}`;
+const canonicalUrl = `${site.url}${normalizedPath}`;
+const isHome = normalizedPath === '/';
+
+const coreGraph: Record<string, unknown>[] = [
+  {
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    url: `${site.url}/`,
+    name: 'SahilTech — Sahil Chauhan Portfolio',
+    alternateName: ['SahilTech', 'Sahil Tech'],
+    description: defaultDescription,
+    publisher: { '@id': `${site.url}/#person` },
+    inLanguage: 'en-US',
+  },
+  {
+    '@type': 'Person',
+    '@id': `${site.url}/#person`,
+    name: site.name,
+    alternateName: ['SahilTech', 'Sahil Tech', 'sahilchauhan482'],
+    jobTitle: 'Full-Stack Software & Web Developer',
+    disambiguatingDescription:
+      'Sahil Chauhan (SahilTech) is a Full-Stack Software & Web Developer specializing in Angular, .NET Core, React, Next.js, and CQRS architecture, based in Mohali, Punjab, India.',
+    url: `${site.url}/`,
+    image: `${site.url}/profile.jpg`,
+    sameAs: [
+      'https://www.linkedin.com/in/sahil-chauhan-2107a9169/',
+      'https://github.com/sahilchauhan482',
+      'https://www.instagram.com/sahil_chauhan_1995/',
+      'https://www.facebook.com/sahil.rana.77770194/about',
+    ],
+    knowsAbout: [
+      '.NET Core',
+      'C#',
+      'Angular',
+      'React',
+      'Next.js',
+      'Astro',
+      'TypeScript',
+      'Node.js',
+      'Flutter',
+      'CQRS Architecture',
+      'SQL Server',
+      'MongoDB',
+      'Full-Stack Software Development',
+    ],
+    worksFor: {
+      '@type': 'Organization',
+      name: 'Business WebSoft Pvt Ltd',
+      url: 'https://businesswebsoft.com/',
+    },
+    alumniOf: {
+      '@type': 'EducationalOrganization',
+      name: 'Kurukshetra University',
+    },
+    description: `${site.name} (${site.brand}) is a ${site.role}. ${site.tagline}`,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Mohali',
+      addressRegion: 'Punjab',
+      addressCountry: 'India',
+    },
+  },
+];
+
+if (isHome) {
+  coreGraph.push(
+    {
+      '@type': 'ProfilePage',
+      '@id': `${site.url}/#webpage`,
+      url: `${site.url}/`,
+      name: title,
+      isPartOf: { '@id': `${site.url}/#website` },
+      about: { '@id': `${site.url}/#person` },
+      mainEntity: { '@id': `${site.url}/#person` },
+      description,
+    },
+    {
+      '@type': 'ItemList',
+      '@id': `${site.url}/#projects`,
+      name: 'Featured Projects by Sahil Chauhan (SahilTech)',
+      itemListElement: projects.map((p, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'SoftwareApplication',
+          name: p.title,
+          description: p.description,
+          applicationCategory: 'DeveloperApplication',
+          operatingSystem: 'Web',
+          url: `${site.url}/projects/${p.slug}`,
+          author: { '@id': `${site.url}/#person` },
+        },
+      })),
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${site.url}/#service`,
+      name: 'SahilTech — Full-Stack Web & Software Development',
+      url: `${site.url}/services`,
+      telephone: site.phone,
+      email: site.email,
+      image: `${site.url}/profile.jpg`,
+      priceRange: '$$',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Mohali',
+        addressRegion: 'Punjab',
+        addressCountry: 'India',
+      },
+      areaServed: [
+        { '@type': 'City', name: 'Mohali' },
+        { '@type': 'City', name: 'Chandigarh' },
+        { '@type': 'Country', name: 'India' },
+        { '@type': 'Country', name: 'Worldwide' },
+      ],
+      knowsAbout: [
+        'Full-Stack Web Development',
+        '.NET Core Software Development',
+        'Angular Web Applications',
+        'React & Next.js Development',
+        'CQRS Architecture',
+        'REST APIs',
+      ],
+      founder: { '@id': `${site.url}/#person` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${site.url}/#faq`,
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    },
+  );
+} else {
+  coreGraph.push({
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    isPartOf: { '@id': `${site.url}/#website` },
+    about: { '@id': `${site.url}/#person` },
+  });
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [...coreGraph, ...extraSchemas],
+};
 ---
 
 <!doctype html>
@@ -52,11 +224,11 @@ const siteDescription = "Sahil Chauhan (SahilTech) is a Full-Stack Developer spe
     <title>{title}</title>
 
     {/* Primary SEO Meta Tags */}
-    <meta name="description" content={siteDescription} />
-    <meta name="keywords" content="sahil, sahil chauhan, sahilchauhan, sahil developer, sahil software developer, sahil web developer, sahil best full stack developer, best web developer mohali, top software developer chandigarh, sahiltech, sahil tech, sahil full stack developer, sahil developer mohali, sahiltech.in, Full-Stack Developer, .NET Developer, Angular Developer, React Developer, C# Developer, Software Engineer, Portfolio, Mohali Developer, Chandigarh Developer, CQRS Architecture, Microservices, sahilchauhan-coder, best full stack developer, top web developer" />
-    <meta name="author" content={`${site.name} (${site.brand || 'SahilTech'})`} />
+    <meta name="description" content={description} />
+    <meta name="keywords" content="Sahil Chauhan, SahilTech, sahiltech.in, Full-Stack Developer, Software Developer, Web Developer, .NET Core, Angular, React, Next.js, TypeScript, CQRS, Mohali, Chandigarh" />
+    <meta name="author" content={`${site.name} (${site.brand})`} />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <link rel="canonical" href={site.url} />
+    <link rel="canonical" href={canonicalUrl} />
     <meta name="theme-color" content="#060210" />
     <meta name="color-scheme" content="dark" />
     <meta name="format-detection" content="telephone=no" />
@@ -65,160 +237,27 @@ const siteDescription = "Sahil Chauhan (SahilTech) is a Full-Stack Developer spe
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="SahilTech — Sahil Chauhan" />
-    <meta property="og:url" content={site.url} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={siteDescription} />
-    <meta property="og:image" content={`${site.url}/profile.jpg`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Sahil Chauhan (SahilTech) — Full-Stack Developer Portfolio" />
 
     {/* Twitter */}
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content={site.url} />
+    <meta name="twitter:url" content={canonicalUrl} />
     <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={siteDescription} />
-    <meta name="twitter:image" content={`${site.url}/profile.jpg`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:creator" content="@sahilchauhan482" />
 
     {/* Google Site Verification (Search Console) */}
     <meta name="google-site-verification" content="CCon7bVpCb2ZsIAkbA7FnnKotO5tb-yvmJloTfpPx3s" />
 
     {/* Structured Data (JSON-LD Graph) */}
-    <script type="application/ld+json" is:inline set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          "@id": `${site.url}/#website`,
-          "url": site.url,
-          "name": "SahilTech — Sahil Chauhan Portfolio",
-          "alternateName": ["Sahil Tech", "SahilTech India"],
-          "description": siteDescription,
-          "publisher": { "@id": `${site.url}/#person` },
-          "inLanguage": "en-US"
-        },
-        {
-          "@type": "ProfilePage",
-          "@id": `${site.url}/#webpage`,
-          "url": site.url,
-          "name": title,
-          "isPartOf": { "@id": `${site.url}/#website` },
-          "about": { "@id": `${site.url}/#person` },
-          "mainEntity": { "@id": `${site.url}/#person` },
-          "description": siteDescription
-        },
-        {
-          "@type": "Person",
-          "@id": `${site.url}/#person`,
-          "name": site.name,
-          "alternateName": [
-            "Sahil",
-            "Sahil Chauhan",
-            "sahilchauhan",
-            "Sahil Developer",
-            "Sahil Software Developer",
-            "Sahil Web Developer",
-            "SahilTech",
-            "Sahil Tech",
-            "sahiltech.in",
-            "Sahil Full Stack Developer",
-            "sahilchauhan-coder"
-          ],
-          "jobTitle": site.role,
-          "disambiguatingDescription": "Sahil Chauhan is a Full-Stack Developer specializing in Angular, .NET Core, React, and creator of SahilTech based in Mohali, Punjab, India.",
-          "url": site.url,
-          "image": `${site.url}/profile.jpg`,
-          "sameAs": [
-            "https://www.linkedin.com/in/sahil-chauhan-2107a9169/",
-            "https://github.com/sahilchauhan482",
-            "https://www.instagram.com/sahil_chauhan_1995/",
-            "https://www.facebook.com/sahil.rana.77770194/about",
-            "https://wa.me/918708634845"
-          ],
-          "knowsAbout": [
-            ".NET Core",
-            "C#",
-            "Angular",
-            "React",
-            "TypeScript",
-            "Astro",
-            "CQRS Architecture",
-            "SQL Server",
-            "Full-Stack Development",
-            "Tailwind CSS",
-            "REST APIs",
-            "Cloud Architecture"
-          ],
-          "worksFor": {
-            "@type": "Organization",
-            "name": "Business WebSoft Pvt Ltd",
-            "url": "https://businesswebsoft.com/"
-          },
-          "alumniOf": {
-            "@type": "EducationalOrganization",
-            "name": "Kurukshetra University"
-          },
-          "description": `${site.name} is a ${site.role}. ${site.tagline}`,
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Mohali",
-            "addressRegion": "Punjab",
-            "addressCountry": "India"
-          }
-        },
-        {
-          "@type": "ItemList",
-          "@id": `${site.url}/#projects`,
-          "name": "Featured Projects by Sahil Chauhan",
-          "itemListElement": projects.map((p, idx) => ({
-            "@type": "ListItem",
-            "position": idx + 1,
-            "item": {
-              "@type": "SoftwareApplication",
-              "name": p.title,
-              "description": p.description,
-              "applicationCategory": "DeveloperApplication",
-              "operatingSystem": "Web",
-              "url": p.live !== '#' ? p.live : site.url,
-              "author": { "@id": `${site.url}/#person` }
-            }
-          }))
-        },
-        {
-          "@type": "ProfessionalService",
-          "@id": `${site.url}/#service`,
-          "name": "SahilTech — Full-Stack Web & Software Development",
-          "url": site.url,
-          "telephone": site.phone,
-          "email": site.email,
-          "image": `${site.url}/profile.jpg`,
-          "priceRange": "$$",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Mohali",
-            "addressRegion": "Punjab",
-            "addressCountry": "India"
-          },
-          "areaServed": [
-            { "@type": "City", "name": "Mohali" },
-            { "@type": "City", "name": "Chandigarh" },
-            { "@type": "Country", "name": "India" },
-            { "@type": "Country", "name": "Worldwide" }
-          ],
-          "knowsAbout": [
-            "Full-Stack Web Development",
-            ".NET Core Software Development",
-            "Angular Web Applications",
-            "React Frontend Development",
-            "CQRS Architecture",
-            "REST APIs",
-            "Enterprise Cloud Software"
-          ],
-          "founder": { "@id": `${site.url}/#person` }
-        }
-      ]
-    })} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
 
     {/* Load Google Fonts */}
     <link rel="preconnect" href="https://fonts.googleapis.com">

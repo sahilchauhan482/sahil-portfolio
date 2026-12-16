@@ -7,9 +7,18 @@ export default function Footer() {
         <p>
           © {new Date().getFullYear()} SahilTech ({site.name}). Built with Astro &amp; Three.js.
         </p>
-        <p>
-          Designed &amp; coded in {site.location.split(',')[0]}.
-        </p>
+        <div className="flex flex-wrap items-center gap-5">
+          <a href="/services" className="transition-colors hover:text-ink">
+            Services
+          </a>
+          <a href="/#projects" className="transition-colors hover:text-ink">
+            Case Studies
+          </a>
+          <a href="/#faq" className="transition-colors hover:text-ink">
+            FAQ
+          </a>
+          <span>Designed &amp; coded in {site.location.split(',')[0]}.</span>
+        </div>
       </div>
     </footer>
   );
